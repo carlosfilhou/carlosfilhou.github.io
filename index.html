@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Augusto — iOS Developer</title>
+<meta name="description" content="I'm Carlos Augusto. I build apps for iPhone: NearBuy and BeepFit.">
+<meta property="og:title" content="Carlos Augusto — iOS Developer">
+<meta property="og:description" content="I build apps for iPhone: NearBuy and BeepFit.">
+<meta property="og:image" content="https://carlosfilhou.github.io/img/carlos.png">
+<link rel="icon" href="img/nearbuy.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --card: #141416;
+    --card-hover: #1a1a1d;
+    --line: #26262a;
+    --text: #f4f4f5;
+    --muted: #8e8e95;
+    --dim: #5c5c63;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Troca de idioma ---------- */
+  .lang {
+    position: fixed; top: 16px; right: 16px; z-index: 20;
+    display: flex; padding: 3px; gap: 2px;
+    background: rgba(20,20,22,.8); border: 1px solid var(--line); border-radius: 99px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .lang button {
+    border: 0; background: transparent; color: var(--muted);
+    font: 600 12px/1 inherit; font-family: inherit;
+    padding: 7px 11px; border-radius: 99px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: #fff; color: #0a0a0b; }
+
+  /* ---------- Topo ---------- */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 96px 0 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, #1e1e22 0%, transparent 70%);
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(38px, 8vw, 72px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .hero h1 .fade {
+    background: linear-gradient(180deg, #d4d4d8 0%, #6b6b72 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    max-width: 520px;
+    margin: 24px auto 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #c8c8cc;
+  }
+  .hero p .soft { color: var(--muted); }
+  .hero p a { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+  .hero p a:hover { text-decoration-color: var(--text); }
+
+  .buttons { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: #fff; color: #0a0a0b; }
+  .btn.ghost { background: var(--card); border: 1px solid var(--line); }
+  .btn.ghost:hover { background: var(--card-hover); }
+
+  /* Foto com ícones flutuando */
+  .stage { position: relative; height: 420px; margin-top: 56px; }
+  .photo {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 300px; height: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    pointer-events: none;
+  }
+  .float {
+    position: absolute; z-index: 2;
+    width: 64px; height: 64px; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1);
+    animation: bob 6s ease-in-out infinite;
+    transition: scale .15s ease;
+  }
+  .float img { width: 100%; height: 100%; display: block; }
+  .float:hover { scale: 1.08; }
+  .f1 { left: 14%; top: 60px;  rotate: -8deg; }
+  .f2 { right: 14%; top: 20px; rotate: 7deg; animation-delay: -3s; }
+  @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+  /* ---------- Seções ---------- */
+  section { padding: 72px 0 0; }
+  .label { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 13px; font-weight: 600; color: #d4d4d8; }
+  .num {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: grid; place-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    font-size: 11px; color: var(--muted);
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; text-decoration: none;
+    transition: background .15s ease, transform .15s ease;
+  }
+  a.card:hover { background: var(--card-hover); transform: translateY(-2px); }
+  .card-head { display: flex; align-items: center; gap: 12px; }
+  .card-head b { font-size: 17px; font-weight: 700; }
+  .card-head .go { margin-left: auto; color: var(--dim); transition: color .15s, transform .15s; }
+  a.card:hover .go { color: var(--text); transform: translateX(3px); }
+  .app-icon { width: 36px; height: 36px; border-radius: 9px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+  .card p { margin: 12px 0 18px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .card-foot {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--dim);
+  }
+  .tag { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .tag.soon { background: #26262a; color: #c8c8cc; }
+  .tag.live { background: #fff; color: #0a0a0b; display: inline-flex; align-items: center; gap: 4px; }
+  .tag.live svg { width: 11px; height: 11px; fill: currentColor; }
+
+  .social { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .social .card { flex-direction: row; align-items: center; gap: 10px; padding: 16px; font-weight: 600; font-size: 15px; }
+  .social svg { width: 18px; height: 18px; fill: var(--text); flex: none; }
+  .social .go { margin-left: auto; color: var(--dim); }
+  .intro { margin: -6px 0 18px; color: var(--muted); font-size: 15px; }
+
+  footer {
+    margin-top: 96px; padding: 28px 0 48px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 13px; color: var(--dim);
+  }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .social { grid-template-columns: 1fr 1fr; }
+    .social .card:last-child { grid-column: span 2; }
+    .stage { height: 340px; margin-top: 44px; }
+    .photo { width: 240px; }
+    .float { width: 54px; height: 54px; border-radius: 13px; }
+    .f1 { left: 2%; top: 40px; }
+    .f2 { right: 2%; top: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 data-i18n="title">I'm Carlos Augusto.<br>I build apps<br><span class="fade">for iPhone.</span></h1>
+    <p data-i18n="intro">
+      Maker of <a href="#nearbuy">NearBuy</a> and <a href="#beepfit">BeepFit</a>.
+      <span class="soft">Simple apps, made with care, that solve everyday problems.</span>
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#apps" data-i18n="seeApps">See the apps</a>
+      <a class="btn ghost" href="#contact" data-i18n="contactBtn">Get in touch</a>
+    </div>
+
+    <div class="stage">
+      <a class="float f1" href="#nearbuy" title="NearBuy"><img src="img/nearbuy.svg" alt="NearBuy"></a>
+      <a class="float f2" href="#beepfit" title="BeepFit"><img src="img/beepfit.png" alt="BeepFit"></a>
+      <img class="photo" src="img/carlos.png" alt="Carlos Augusto">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="apps">
+    <div class="label"><span class="num">1</span> <span data-i18n="appsLabel">My apps</span></div>
+    <div class="grid">
+      <div class="card" id="nearbuy">
+        <div class="card-head"><img class="app-icon" src="img/nearbuy.svg" alt=""><b>NearBuy</b></div>
+        <p data-i18n="nearbuyDesc">A shopping list for every shop, that reminds you what to buy when you get close to it.</p>
+        <div class="card-foot"><span>SwiftUI · iPhone</span><span class="tag soon" data-i18n="soon">Coming soon</span></div>
+      </div>
+      <a class="card" id="beepfit" href="https://apps.apple.com/app/id6756905185" target="_blank" rel="noopener">
+        <div class="card-head"><img class="app-icon" src="img/beepfit.png" alt=""><b>BeepFit</b><span class="go">→</span></div>
+        <p data-i18n="beepfitDesc">A distraction-free interval timer: set your rounds once, lock your screen and let beeps, voice and haptics guide your workout.</p>
+        <div class="card-foot"><span>SwiftUI · iPhone &amp; iPad</span>
+          <span class="tag live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-i18n="appStore">App Store</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="label"><span class="num">2</span> <span data-i18n="findLabel">Find me</span></div>
+    <p class="intro" data-i18n="findIntro">Follow what I'm building or just say hi.</p>
+    <div class="social">
+      <a class="card" href="https://instagram.com/carlosfilhou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2c-2.7 0-3 0-4.1.1C4.5 2.3 2.3 4.5 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.4 2.4 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.4-.2 5.6-2.4 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.4-2.4-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.5.1 3.9 1.5 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.5-1.5 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.5-.1-3.9-1.5-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.5 1.5-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>Instagram<span class="go">→</span></a>
+      <a class="card" href="https://www.threads.net/@carlosfilhou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><text x="12" y="18.5" text-anchor="middle" font-size="20" font-weight="700" font-family="-apple-system, sans-serif" fill="currentColor">@</text></svg>Threads<span class="go">→</span></a>
+      <a class="card" href="https://x.com/carlosfilhou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X<span class="go">→</span></a>
+      <a class="card" href="https://github.com/carlosfilhou" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub<span class="go">→</span></a>
+      <a class="card" href="mailto:carlosfilho.canal@icloud.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>E-mail<span class="go">→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Carlos Augusto · © 2026</span>
+    <nav>
+      <a href="#nearbuy">NearBuy</a>
+      <a href="https://apps.apple.com/app/id6756905185" target="_blank" rel="noopener">BeepFit</a>
+      <a href="https://github.com/carlosfilhou" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+  // Textos em inglês (padrão) e português
+  const T = {
+    en: {
+      _title: "Carlos Augusto — iOS Developer",
+      title: "I'm Carlos Augusto.<br>I build apps<br><span class=\"fade\">for iPhone.</span>",
+      intro: "Maker of <a href=\"#nearbuy\">NearBuy</a> and <a href=\"#beepfit\">BeepFit</a>. <span class=\"soft\">Simple apps, made with care, that solve everyday problems.</span>",
+      seeApps: "See the apps",
+      contactBtn: "Get in touch",
+      appsLabel: "My apps",
+      nearbuyDesc: "A shopping list for every shop, that reminds you what to buy when you get close to it.",
+      beepfitDesc: "A distraction-free interval timer: set your rounds once, lock your screen and let beeps, voice and haptics guide your workout.",
+      soon: "Coming soon",
+      appStore: "App Store",
+      findLabel: "Find me",
+      findIntro: "Follow what I'm building or just say hi."
+    },
+    pt: {
+      _title: "Carlos Augusto — Desenvolvedor iOS",
+      title: "Eu sou o Carlos Augusto.<br>Eu crio apps<br><span class=\"fade\">para iPhone.</span>",
+      intro: "Criador do <a href=\"#nearbuy\">NearBuy</a> e do <a href=\"#beepfit\">BeepFit</a>. <span class=\"soft\">Apps simples, feitos com carinho, para resolver problemas do dia a dia.</span>",
+      seeApps: "Ver os apps",
+      contactBtn: "Fale comigo",
+      appsLabel: "Meus apps",
+      nearbuyDesc: "Uma lista de compras para cada loja, que te lembra do que comprar quando você chega perto dela.",
+      beepfitDesc: "Um timer de intervalos sem distrações: configure seus rounds uma vez, bloqueie a tela e deixe os bipes, a voz e a vibração guiarem seu treino.",
+      soon: "Em breve",
+      appStore: "App Store",
+      findLabel: "Onde me encontrar",
+      findIntro: "Acompanhe o que estou construindo ou mande um oi."
+    }
+  };
+
+  function setLang(lang) {
+    const t = T[lang] || T.en;
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.title = t._title;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = t[el.dataset.i18n];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(b => {
+    b.addEventListener("click", () => setLang(b.dataset.setLang));
+  });
+
+  // Inglês é o padrão; lembra se a pessoa escolheu português
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "pt") setLang("pt");
+</script>
+</body>
+</html>
