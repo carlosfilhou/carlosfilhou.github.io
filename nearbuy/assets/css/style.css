@@ -194,7 +194,7 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 8p
 /* Gallery */
 .gallery {
   display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 24px 34px;
-  margin: 0 calc(50% - 50vw); padding-left: max(24px, calc(50vw - var(--wrap) / 2 + 24px)); padding-right: 24px;
+  margin: 0 -24px;
   scrollbar-width: thin; scrollbar-color: var(--border) transparent;
 }
 .gallery figure { margin: 0; flex: none; scroll-snap-align: center; text-align: center; }
@@ -315,7 +315,7 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 8p
   .feature .phone { width: 220px; }
   .final { margin-top: 80px; padding: 56px 20px; border-radius: 24px; }
   .compare-wrap { border-radius: 24px; }
-  .gallery { padding-left: 16px; }
+  .gallery { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
   .gallery .phone { width: 200px; }
   .page-head { padding-top: 32px; }
   .contact-card { padding: 24px; }
