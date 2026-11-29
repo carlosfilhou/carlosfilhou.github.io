@@ -73,7 +73,7 @@ window.PAGE_T = {
     faqTitle: "Questions, answered",
     faqLead: "What people usually ask before they try NearBuy.",
     q1: "When can I download NearBuy?",
-    a1q: "NearBuy is almost ready and coming soon to the App Store for iPhone. Follow <a href=\"https://instagram.com/carlosfilhou\">@carlosfilhou</a> to hear when it launches.",
+    a1q: "NearBuy is almost ready and coming soon to the App Store for iPhone. Follow <a href=\"https://www.threads.net/@carlosfilhou\">@carlosfilhou</a> to hear when it launches.",
     q2: "How do the reminders work?",
     a2q: "For every shop with items still to buy, NearBuy asks iOS to watch the area around it. When you enter that area, you get a notification with the shop name and up to three items. The app doesn't need to be open.",
     q3: "What does NearBuy need permission for?",
@@ -89,7 +89,7 @@ window.PAGE_T = {
     iconAlt: "NearBuy app icon",
     finalTitle: "Never forget the milk again.",
     finalLead: "NearBuy is coming soon to the App Store. Follow along to know the moment it's out.",
-    maker: "Made by Carlos, a 31-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://instagram.com/carlosfilhou\">Instagram</a>, <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a> or <a href=\"https://x.com/carlosfilhou\">X</a>, or <a href=\"support/\">say hi</a>."
+    maker: "Made by Carlos, a 31-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, <a href=\"https://x.com/carlosfilhou\">X</a> or <a href=\"https://github.com/carlosfilhou\">GitHub</a>, or <a href=\"support/\">say hi</a>."
   },
   pt: {
     _title: "NearBuy – Listas de compras que lembram você perto da loja",
@@ -164,7 +164,7 @@ window.PAGE_T = {
     faqTitle: "Dúvidas frequentes",
     faqLead: "O que as pessoas costumam perguntar antes de experimentar o NearBuy.",
     q1: "Quando vou poder baixar o NearBuy?",
-    a1q: "O NearBuy está quase pronto e chega em breve à App Store para iPhone. Siga <a href=\"https://instagram.com/carlosfilhou\">@carlosfilhou</a> para saber quando ele for lançado.",
+    a1q: "O NearBuy está quase pronto e chega em breve à App Store para iPhone. Siga <a href=\"https://www.threads.net/@carlosfilhou\">@carlosfilhou</a> para saber quando ele for lançado.",
     q2: "Como os lembretes funcionam?",
     a2q: "Para cada loja com itens a comprar, o NearBuy pede ao iOS que observe a área ao redor dela. Quando você entra nessa área, recebe uma notificação com o nome da loja e até três itens. O app não precisa estar aberto.",
     q3: "Para que o NearBuy precisa de permissão?",
@@ -180,6 +180,6 @@ window.PAGE_T = {
     iconAlt: "Ícone do app NearBuy",
     finalTitle: "Nunca mais esqueça o leite.",
     finalLead: "O NearBuy chega em breve à App Store. Acompanhe para saber assim que ele sair.",
-    maker: "Feito pelo Carlos, desenvolvedor iOS independente de 31 anos, do Brasil. Acompanhe no <a href=\"https://instagram.com/carlosfilhou\">Instagram</a>, no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a> ou no <a href=\"https://x.com/carlosfilhou\">X</a>, ou <a href=\"support/\">mande um oi</a>."
+    maker: "Feito pelo Carlos, desenvolvedor iOS independente de 31 anos, do Brasil. Acompanhe no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, no <a href=\"https://x.com/carlosfilhou\">X</a> ou no <a href=\"https://github.com/carlosfilhou\">GitHub</a>, ou <a href=\"support/\">mande um oi</a>."
   }
 };
