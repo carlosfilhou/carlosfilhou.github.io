@@ -1,0 +1,221 @@
+<div align="center">
+
+<img src="img/apple-touch-icon.png" width="96" alt="Carlos">
+
+# carlosfilhou.github.io
+
+**The websites for Carlos's iPhone apps: a portfolio, plus one site per app.**
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-live-111?style=for-the-badge)](https://carlosfilhou.github.io)
+[![NearBuy](https://img.shields.io/badge/NearBuy-live-f5ecd7?style=for-the-badge&labelColor=3a2a26)](https://carlosfilhou.github.io/nearbuy/)
+[![BeepFit](https://img.shields.io/badge/BeepFit-App%20Store-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/id6756905185)
+
+[![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?logo=github)](https://pages.github.com)
+![HTML](https://img.shields.io/badge/HTML%20·%20CSS%20·%20JS-no%20build%20step-555)
+![Languages](https://img.shields.io/badge/languages-EN%20·%20PT--BR-2b7a4b)
+
+<img src=".github/readme/phones.jpg" alt="Portfolio, NearBuy home and NearBuy support on iPhone" width="100%">
+
+<sub>On iPhone: the portfolio, the NearBuy home page and NearBuy support.</sub>
+
+</div>
+
+---
+
+## Contents
+
+- [The sites](#the-sites)
+- [Folder map](#folder-map)
+- [How to change something](#how-to-change-something)
+- [Publishing](#publishing)
+- [Keeping the apps and the sites in sync](#keeping-the-apps-and-the-sites-in-sync)
+- [FAQ](#faq)
+- [🇧🇷 Resumo em português](#-resumo-em-português)
+
+---
+
+## The sites
+
+| Site | Address | What's there |
+|---|---|---|
+| 🧑‍💻 **Portfolio** | [carlosfilhou.github.io](https://carlosfilhou.github.io) | Who Carlos is, the apps, and where to find him |
+| 🛒 **NearBuy** | [carlosfilhou.github.io/nearbuy](https://carlosfilhou.github.io/nearbuy/) | Home · [Support](https://carlosfilhou.github.io/nearbuy/support/) · [Privacy](https://carlosfilhou.github.io/nearbuy/privacy/) · [Terms](https://carlosfilhou.github.io/nearbuy/terms/) |
+| 🏃 **BeepFit** | *coming soon* (`beepfit/`) | For now, the portfolio card links to the [App Store](https://apps.apple.com/app/id6756905185) |
+
+### 🧑‍💻 Portfolio
+
+<img src=".github/readme/portfolio.jpg" alt="Portfolio home page" width="100%">
+
+<details>
+<summary><b>📜 See the whole portfolio page</b></summary>
+<br>
+<p align="center"><img src=".github/readme/portfolio-full.jpg" alt="Full portfolio page" width="70%"></p>
+
+- **Hero:** “I'm Carlos. I build apps for iPhone.” with a black-and-white cutout photo and the app icons floating around it.
+- **My apps:** one card per app, with its icon, a short description, platforms and status.
+- **Find me:** Instagram, Threads, X, GitHub and e-mail.
+- **EN / PT switch** at the top right; English is the default and the choice is remembered.
+</details>
+
+### 🛒 NearBuy
+
+<img src=".github/readme/nearbuy.jpg" alt="NearBuy home page" width="100%">
+
+<details>
+<summary><b>🛟 Support page</b></summary>
+<br>
+<img src=".github/readme/nearbuy-support.jpg" alt="NearBuy support page" width="100%">
+
+Contact options plus answers to common questions, in collapsible sections.
+</details>
+
+<details>
+<summary><b>🔒 Privacy page</b></summary>
+<br>
+<img src=".github/readme/nearbuy-privacy.jpg" alt="NearBuy privacy policy" width="100%">
+
+What the app stores, what never leaves the iPhone, and how location is used. The App Store listing links here.
+</details>
+
+---
+
+## Folder map
+
+```text
+carlosfilhou.github.io/
+├── index.html              ← portfolio (HTML, styles and EN/PT text in one file)
+├── img/                    ← portfolio images
+│   ├── carlos.png              cutout photo
+│   ├── favicon.png             browser-tab icon
+│   ├── apple-touch-icon.png    home-screen icon
+│   ├── nearbuy.svg             NearBuy icon
+│   └── beepfit.svg             BeepFit icon (dark)
+├── nearbuy/                ← NearBuy site
+│   ├── index.html              home
+│   ├── support/  privacy/  terms/
+│   └── assets/
+│       ├── js/t-*.js           page text, EN and PT
+│       ├── css/style.css
+│       ├── screens/*.webp      app screenshots
+│       └── img/                icons
+├── beepfit/                ← (coming soon) BeepFit site, same layout as nearbuy/
+└── .github/readme/         ← screenshots used in this README
+```
+
+---
+
+## How to change something
+
+<details>
+<summary><b>✏️ Change a text</b></summary>
+<br>
+
+Every text exists twice, in English (`en`) and Portuguese (`pt`). Always change both.
+
+- **Portfolio:** open `index.html` and look for the dictionaries near the end of the file (`T.en` and `T.pt`). For example `beepfitDesc` is the BeepFit card description.
+- **NearBuy:** each page has its own text file in `nearbuy/assets/js/`: `t-home.js`, `t-support.js`, `t-privacy.js` and `t-terms.js`.
+</details>
+
+<details>
+<summary><b>🖼️ Change an image or icon</b></summary>
+<br>
+
+Replace the file and keep the same name. Icons are SVG files drawn from the apps' own Icon Composer layers, without blur filters, so they stay sharp on iPhone.
+</details>
+
+<details>
+<summary><b>🌐 How the EN / PT switch works</b></summary>
+<br>
+
+Elements carry a `data-i18n="key"` attribute. A small script swaps their content with the text for that key in the chosen language and saves the choice in the browser (`localStorage`). If nothing is saved, the site opens in English.
+</details>
+
+<details>
+<summary><b>👀 Preview before publishing</b></summary>
+<br>
+
+Any static server works, for example:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open <http://localhost:4173>.
+</details>
+
+---
+
+## Publishing
+
+There is no build step. Every push to `main` goes live on GitHub Pages in about a minute.
+
+```mermaid
+flowchart LR
+    A[Edit a file] --> B[Commit] --> C[Push to main] --> D[GitHub Pages] --> E[Live in ~1 min]
+```
+
+If a change doesn't show up, the browser is showing a cached copy: press **Cmd + Shift + R** (Chrome) or **Cmd + Option + R** (Safari).
+
+---
+
+## Keeping the apps and the sites in sync
+
+The NearBuy and BeepFit app projects each have a **Website sync** rule in their `AGENTS.md`. Whenever a change to an app makes something on these sites outdated (a feature, a limit, privacy details, the icon, a screenshot, the release status), the agent working on the app updates the matching pages here too, in English and Portuguese, and publishes them together with the app's commit.
+
+```mermaid
+flowchart LR
+    A[Change in the app] --> B{Is it on a site?}
+    B -- yes --> C[Update the app's site]
+    B -- yes --> D[Update the portfolio card]
+    C --> E[Publish with the app commit]
+    D --> E
+    B -- no --> F[Nothing to do]
+```
+
+---
+
+## FAQ
+
+<details>
+<summary><b>Why is this repository public?</b></summary>
+<br>
+
+GitHub Pages is free only for public repositories. Everything here is already published on the web, and the repository holds no passwords or keys.
+</details>
+
+<details>
+<summary><b>Will the apps get their own domain?</b></summary>
+<br>
+
+That's the plan. When a domain is bought, it can point to the app's folder here, and the GitHub address keeps working.
+</details>
+
+<details>
+<summary><b>Where are privacy policies and support pages?</b></summary>
+<br>
+
+On each app's own site (for example `nearbuy/privacy/` and `nearbuy/support/`), not on the portfolio.
+</details>
+
+---
+
+## 🇧🇷 Resumo em português
+
+<details>
+<summary><b>Abrir o resumo</b></summary>
+<br>
+
+Este repositório guarda os sites dos apps do Carlos, publicados de graça pelo GitHub Pages:
+
+- **Portfólio:** [carlosfilhou.github.io](https://carlosfilhou.github.io). Quem é o Carlos, os apps e as redes sociais.
+- **NearBuy:** [carlosfilhou.github.io/nearbuy](https://carlosfilhou.github.io/nearbuy/). Início, Suporte, Privacidade e Termos.
+- **BeepFit:** site em breve, na pasta `beepfit/`. Por enquanto o cartão no portfólio leva para a App Store.
+
+Todo texto existe em inglês e em português; mude sempre os dois. Cada envio (push) para a branch `main` entra no ar em cerca de um minuto. Os projetos do NearBuy e do BeepFit têm uma regra que manda atualizar estes sites sempre que algo no app mudar.
+</details>
+
+---
+
+<div align="center">
+<sub>Made by <a href="https://github.com/carlosfilhou">@carlosfilhou</a> · Instagram · Threads · X: <b>@carlosfilhou</b></sub>
+</div>
