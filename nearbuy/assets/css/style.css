@@ -201,26 +201,35 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 8p
 .gallery .phone > img { border-radius: 33px; }
 
 /* Part of the screen shown again, larger, floating over the phone.
-   --cx/--cy/--cw/--ch crop the 720×1565 screenshot; --z is the zoom. */
+   Each .pop-* crops the 720×1565 screenshot (x, y, w, h) and zooms it.
+   The image is taken out of the flow: Safari otherwise lets its height
+   stretch the box past its aspect-ratio. */
 .phone .pop {
-  position: absolute; z-index: 2; overflow: hidden;
-  left: calc(var(--bz) + (100% - 2 * var(--bz)) * (var(--cx) + var(--cw) / 2) / 720);
-  top: calc(var(--bz) + (100% - 2 * var(--bz)) * (var(--cy) + var(--ch) / 2) / 1565);
-  width: calc((100% - 2 * var(--bz)) * var(--cw) / 720 * var(--z));
-  aspect-ratio: var(--cw) / var(--ch);
+  position: absolute; z-index: 2; overflow: hidden; min-height: 0;
+  left: calc(var(--bz) + (100% - 2 * var(--bz)) * var(--fx));
+  top: calc(var(--bz) + (100% - 2 * var(--bz)) * var(--fy));
+  width: calc((100% - 2 * var(--bz)) * var(--fw));
   transform: translate(-50%, -50%);
-  border-radius: var(--r, 14px);
+  border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(38, 20, 18, .06), 0 18px 36px -14px rgba(38, 20, 18, .35), 0 6px 14px -6px rgba(38, 20, 18, .18);
 }
 .phone .pop img {
-  width: calc(100% * 720 / var(--cw)); max-width: none; height: auto; aspect-ratio: 720 / 1565;
-  margin-left: calc(-100% * var(--cx) / var(--cw)); margin-top: calc(-100% * var(--cy) / var(--cw));
+  position: absolute; left: 0; top: 0;
+  display: block; max-width: none; height: auto; aspect-ratio: 720 / 1565;
   border-radius: 0; object-fit: fill;
 }
-.pop-language { --cx: 27; --cy: 651; --cw: 666; --ch: 79; --z: 1.28; --r: 10px; }
-.pop-list { --cx: 27; --cy: 272; --cw: 666; --ch: 117; --z: 1.28; }
-.pop-add { --cx: 36; --cy: 863; --cw: 648; --ch: 114; --z: 1.3; --r: 7px; }
-.pop-settings { --cx: 27; --cy: 366; --cw: 666; --ch: 237; --z: 1.22; }
+/* language: x 27, y 651, 666×79, zoom 1.28 */
+.pop-language { --fx: 0.5; --fy: 0.4412; --fw: 1.184; aspect-ratio: 666 / 79; border-radius: 10px; }
+.pop-language img { width: 108.1081%; margin-left: -4.0541%; margin-top: -97.7477%; }
+/* list: x 27, y 272, 666×117, zoom 1.28 */
+.pop-list { --fx: 0.5; --fy: 0.2112; --fw: 1.184; aspect-ratio: 666 / 117; }
+.pop-list img { width: 108.1081%; margin-left: -4.0541%; margin-top: -40.8408%; }
+/* add: x 36, y 863, 648×114, zoom 1.3 */
+.pop-add { --fx: 0.5; --fy: 0.5879; --fw: 1.17; aspect-ratio: 648 / 114; border-radius: 7px; }
+.pop-add img { width: 111.1111%; margin-left: -5.5556%; margin-top: -133.179%; }
+/* settings: x 27, y 366, 666×237, zoom 1.22 */
+.pop-settings { --fx: 0.5; --fy: 0.3096; --fw: 1.1285; aspect-ratio: 666 / 237; }
+.pop-settings img { width: 108.1081%; margin-left: -4.0541%; margin-top: -54.955%; }
 .gallery figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); font-weight: 500; max-width: 230px; }
 
 /* Privacy promise */
