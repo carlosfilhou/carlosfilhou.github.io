@@ -226,9 +226,10 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 8p
 /* list: x 27, y 272, 666×117, zoom 1.28 */
 .pop-list { --fx: 0.5; --fy: 0.2112; --fw: 1.184; aspect-ratio: 666 / 117; }
 .pop-list img { width: 108.1081%; margin-left: -4.0541%; margin-top: -40.8408%; }
-/* add: x 36, y 863, 648×114, zoom 1.3 */
-.pop-add { --fx: 0.5; --fy: 0.5879; --fw: 1.17; aspect-ratio: 648 / 114; border-radius: 7px; }
-.pop-add img { width: 111.1111%; margin-left: -5.5556%; margin-top: -133.179%; }
+/* add: x 40, y 866.4, 640×106.4, zoom 1.3. Cropped on the card's own blue
+   line, with its corner radius in % so it fits at every phone size. */
+.phone .pop-add { --fx: 0.5; --fy: 0.5877; --fw: 1.1556; aspect-ratio: 640 / 106.4; border-radius: 3% / 18.05%; }
+.pop-add img { width: 112.5%; margin-left: -6.25%; margin-top: -135.39%; }
 /* settings: x 27, y 366, 666×237, zoom 1.22 */
 .pop-settings { --fx: 0.5; --fy: 0.3096; --fw: 1.1285; aspect-ratio: 666 / 237; }
 .pop-settings img { width: 108.1081%; margin-left: -4.0541%; margin-top: -54.955%; }

@@ -8,7 +8,7 @@ window.PAGE_T = {
     heroLead: "A shopping list for every shop, that reminds you what to buy when you get close to it.",
     soonBtn: "Coming soon to the App Store",
     seeHow: "See how it works ↓",
-    notifBody: "Buy: Milk, Eggs and Bananas",
+    notifBody: "Buy: Milk, Eggs, and Bananas",
     now: "now",
     howTitle: "Three steps. <span class=\"soft\">Then just live your day.</span>",
     howLead: "Save the places you shop, add what you need, and let your iPhone tap you on the shoulder at the right moment.",
