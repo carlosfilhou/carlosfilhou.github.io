@@ -202,7 +202,8 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 8p
 .gallery .phone > img { border-radius: 33px; }
 
 /* Part of the screen shown again, larger, floating over the phone.
-   Each .pop-* crops the 720×1565 screenshot (x, y, w, h) and zooms it.
+   Each .pop-* crops the screenshot (x, y, w, h, measured with it at
+   720×1565; the files are 900×1956, the same shape) and zooms it.
    The image is taken out of the flow: Safari otherwise lets its height
    stretch the box past its aspect-ratio. */
 .phone .pop {
