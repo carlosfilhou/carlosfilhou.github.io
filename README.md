@@ -99,6 +99,8 @@ carlosfilhou.github.io/
 │       ├── screens/*.webp      app screenshots
 │       └── img/                icons
 ├── beepfit/                ← (coming soon) BeepFit site, same layout as nearbuy/
+├── AGENTS.md               ← rules for AI agents working on this repository
+├── CLAUDE.md               ← loads AGENTS.md in Claude Code
 └── .github/readme/         ← screenshots used in this README
 ```
 
