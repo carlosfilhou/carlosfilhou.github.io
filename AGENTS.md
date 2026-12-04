@@ -16,10 +16,10 @@ The assistant is authorized to inspect all project folders and files.
 ## Web development
 
 - The site is plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Do not introduce frameworks, package managers, build tools, or third-party libraries or services.
-- The portfolio is the root `index.html` (HTML, styles, script and text in one file) plus `img/`. The NearBuy site is the `nearbuy/` folder. BeepFit's own site, once the user asks for it, goes in `beepfit/` with the same layout as `nearbuy/`.
+- The portfolio is the root `index.html` (HTML, styles, script and text in one file) plus `img/`. The NearBuy site is the `nearbuy/` folder. The BeepFit site is the `beepfit/` folder, with the same layout. Its pages load NearBuy's `style.css` and `site.js`, and then `beepfit/assets/css/beepfit.css`.
 - Reuse the existing code, such as `nearbuy/assets/js/site.js` and `nearbuy/assets/css/style.css`, instead of duplicating it.
 - Files loaded with a version in the address (`style.css?v=202611301400`) are cached by browsers. When changing one of them, update its `?v=` to the current date and time (`YYYYMMDDHHMM`) on every page that loads it.
-- Every change must work in both the computer and the phone version of the site, in the same task. Both come from the same page, and the `@media` blocks adjust it by width (NearBuy: 920px and 680px in `style.css`; portfolio: 640px in `index.html`). Check the sizes and positions of what changed at each width, and adjust the `@media` blocks when needed.
+- Every change must work in both the computer and the phone version of the site, in the same task. Both come from the same page, and the `@media` blocks adjust it by width (NearBuy: 920px and 680px in `style.css`; BeepFit: the same widths in `beepfit.css`; portfolio: 640px in `index.html`). Check the sizes and positions of what changed at each width, and adjust the `@media` blocks when needed.
 - Images and icons must be sharp everywhere, on computers and phones:
   - No `<filter>` (shadow or blur) in SVG files: Safari draws them in low resolution and the icon looks blurry. If an icon needs a shadow, use CSS `box-shadow` on the element.
   - PNG, JPG and WebP files need at least 3 times the width they are displayed at on phones and 2 times on computers (an image shown 240px wide on a phone needs 720px).
@@ -36,6 +36,7 @@ The assistant is authorized to inspect all project folders and files.
   - NearBuy home and support: `nearbuy/assets/js/t-home.js` and `t-support.js`, and the matching English text in the HTML.
   - NearBuy privacy and terms: the `data-lang-block="en"` and `data-lang-block="pt"` blocks in each page's HTML. Their titles and descriptions are in `t-privacy.js` and `t-terms.js`.
   - Text shared by the NearBuy pages (menu and footer): `COMMON` in `nearbuy/assets/js/site.js`.
+  - BeepFit: the same file names in `beepfit/assets/js/`, and the same blocks in its privacy and terms pages. `t-common.js` replaces the `COMMON` texts that are different for BeepFit.
 - When a change affects what a page is about, also check its `<title>`, `<meta name="description">` and `og:` tags.
 - Do not add marketing copy or claims the user did not ask for.
 - Preserve alternative text, `aria-` attributes, and keyboard access. Keep accessibility consistent whenever modifying interactive elements.

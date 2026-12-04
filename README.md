@@ -8,7 +8,7 @@
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-live-111?style=for-the-badge)](https://carlosfilhou.github.io)
 [![NearBuy](https://img.shields.io/badge/NearBuy-live-f5ecd7?style=for-the-badge&labelColor=3a2a26)](https://carlosfilhou.github.io/nearbuy/)
-[![BeepFit](https://img.shields.io/badge/BeepFit-App%20Store-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/id6756905185)
+[![BeepFit](https://img.shields.io/badge/BeepFit-live-30d158?style=for-the-badge&labelColor=111112)](https://carlosfilhou.github.io/beepfit/)
 
 [![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?logo=github)](https://pages.github.com)
 ![HTML](https://img.shields.io/badge/HTML%20·%20CSS%20·%20JS-no%20build%20step-555)
@@ -40,7 +40,7 @@
 |---|---|---|
 | 🧑‍💻 **Portfolio** | [carlosfilhou.github.io](https://carlosfilhou.github.io) | Who Carlos is, the apps, and where to find him |
 | 🛒 **NearBuy** | [carlosfilhou.github.io/nearbuy](https://carlosfilhou.github.io/nearbuy/) | Home · [Support](https://carlosfilhou.github.io/nearbuy/support/) · [Privacy](https://carlosfilhou.github.io/nearbuy/privacy/) · [Terms](https://carlosfilhou.github.io/nearbuy/terms/) |
-| 🏃 **BeepFit** | *coming soon* (`beepfit/`) | For now, the portfolio card links to the [App Store](https://apps.apple.com/app/id6756905185) |
+| 🏃 **BeepFit** | [carlosfilhou.github.io/beepfit](https://carlosfilhou.github.io/beepfit/) | Home · [Support](https://carlosfilhou.github.io/beepfit/support/) · [Privacy](https://carlosfilhou.github.io/beepfit/privacy/) · [Terms](https://carlosfilhou.github.io/beepfit/terms/) |
 
 ### 🧑‍💻 Portfolio
 
@@ -77,6 +77,12 @@ Contact options plus answers to common questions, in collapsible sections.
 What the app stores, what never leaves the iPhone, and how location is used. The App Store listing links here.
 </details>
 
+### 🏃 BeepFit
+
+- **Home:** a sample workout you can play in the page, the five phases and their colors, the features, Premium and common questions.
+- **Support, privacy and terms:** same layout as NearBuy.
+- It reuses NearBuy's `style.css` and `site.js`, so a change to either one reaches both sites.
+
 ---
 
 ## Folder map
@@ -98,7 +104,14 @@ carlosfilhou.github.io/
 │       ├── css/style.css
 │       ├── screens/*.webp      app screenshots
 │       └── img/                icons
-├── beepfit/                ← (coming soon) BeepFit site, same layout as nearbuy/
+├── beepfit/                ← BeepFit site, same layout as nearbuy/
+│   ├── index.html              home
+│   ├── support/  privacy/  terms/
+│   └── assets/
+│       ├── js/t-*.js           page text, EN and PT (t-common.js is the footer)
+│       ├── js/home.js          sample workout and download bar
+│       ├── css/beepfit.css     BeepFit's colors, on top of NearBuy's style.css
+│       └── img/                icons
 ├── AGENTS.md               ← rules for AI agents working on this repository
 ├── CLAUDE.md               ← loads AGENTS.md in Claude Code
 └── .github/readme/         ← screenshots used in this README
@@ -116,6 +129,7 @@ Every text exists twice, in English (`en`) and Portuguese (`pt`). Always change 
 
 - **Portfolio:** open `index.html` and look for the dictionaries near the end of the file (`T.en` and `T.pt`). For example `beepfitDesc` is the BeepFit card description.
 - **NearBuy:** each page has its own text file in `nearbuy/assets/js/`: `t-home.js`, `t-support.js`, `t-privacy.js` and `t-terms.js`.
+- **BeepFit:** the same files in `beepfit/assets/js/`, plus `t-common.js` for the text its pages share.
 </details>
 
 <details>
@@ -211,7 +225,7 @@ Este repositório guarda os sites dos apps do Carlos, publicados de graça pelo 
 
 - **Portfólio:** [carlosfilhou.github.io](https://carlosfilhou.github.io). Quem é o Carlos, os apps e as redes sociais.
 - **NearBuy:** [carlosfilhou.github.io/nearbuy](https://carlosfilhou.github.io/nearbuy/). Início, Suporte, Privacidade e Termos.
-- **BeepFit:** site em breve, na pasta `beepfit/`. Por enquanto o cartão no portfólio leva para a App Store.
+- **BeepFit:** [carlosfilhou.github.io/beepfit](https://carlosfilhou.github.io/beepfit/). Início, Suporte, Privacidade e Termos.
 
 Todo texto existe em inglês e em português; mude sempre os dois. Cada envio (push) para a branch `main` entra no ar em cerca de um minuto. Os projetos do NearBuy e do BeepFit têm uma regra que manda atualizar estes sites sempre que algo no app mudar.
 </details>

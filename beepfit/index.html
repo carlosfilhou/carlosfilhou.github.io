@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BeepFit – Interval timer for iPhone and iPad</title>
+<meta name="description" content="BeepFit is an interval timer for iPhone and iPad. Set your rounds, press play once, and sound and voice cues tell you when to work and when to rest.">
+<meta name="theme-color" content="#111112">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BeepFit – Interval timer for iPhone and iPad">
+<meta property="og:description" content="Set your rounds, press play once, and sound and voice cues tell you when to work and when to rest.">
+<meta property="og:image" content="https://carlosfilhou.github.io/beepfit/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/icon.svg?v=202612042010" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="../nearbuy/assets/css/style.css?v=202612040919">
+<link rel="stylesheet" href="assets/css/beepfit.css?v=202612042014">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/icon.svg?v=202612042010" alt="" width="34" height="34"><span>BeepFit</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="opt" href="#features" data-i18n="navFeatures">Features</a>
+      <a class="opt" href="#premium">Premium</a>
+      <a class="opt" href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="support/" data-i18n="navSupport">Support</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="btn small light" href="https://apps.apple.com/app/id6756905185" data-i18n="getApp">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="bf-hero wrap">
+    <img class="hero-icon" src="assets/img/icon.svg?v=202612042010" alt="BeepFit app icon" data-i18n-alt="iconAlt" width="112" height="112">
+    <a class="news" href="#premium"><b data-i18n="newsTag">New in 1.1</b><span data-i18n="newsText">Premium and a fresh icon</span></a>
+    <h1>BeepFit.</h1>
+    <p class="lead" data-i18n="heroLead">The interval timer that tells you when to work and when to rest. Set your rounds, press play once, and keep your eyes off the phone.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6756905185"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="download">Download for iPhone and iPad</span></a>
+    <p class="fine" data-i18n="heroFine">Free to download. No account. Requires iOS 17 or later.</p>
+
+    <!-- Sample workout: assets/js/home.js runs it. The words on the screen stay in English, like the app. -->
+    <div class="stage" data-demo data-phase="ready">
+      <div class="phone demo">
+        <div class="screen" lang="en">
+          <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+          <div class="strip" aria-hidden="true"><span>Exercise</span><span class="dots ex"><i data-demo-ex></i><i data-demo-ex></i></span><b data-demo-ex-text>1 of 2</b></div>
+          <div class="strip" aria-hidden="true"><span>Round</span><span class="dots rd"><i data-demo-rd></i><i data-demo-rd></i></span><b data-demo-rd-text>1 of 2</b></div>
+          <p class="phase-name" data-demo-phase aria-live="polite">Get Ready</p>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="96"/><circle class="bar" data-demo-ring cx="100" cy="100" r="96" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <span data-demo-time>5</span>
+          </div>
+          <p class="left" aria-hidden="true"><span data-demo-left-label>Time Left in Workout</span><b data-demo-left>40</b></p>
+          <div class="controls">
+            <button type="button" data-demo-restart aria-label="Restart the sample" data-i18n-label="demoRestart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4v4.5h4.5"/></svg></button>
+            <button type="button" class="play" data-demo-play aria-pressed="false" aria-label="Play the sample workout" data-i18n-label="demoPlay"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg></button>
+            <button type="button" data-demo-skip aria-label="Skip to the next phase" data-i18n-label="demoSkip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.4v11.2a.8.8 0 0 0 1.2.7l8.3-5.6a.8.8 0 0 0 0-1.4L4.2 5.7a.8.8 0 0 0-1.2.7z"/><path d="M12.5 6.4v11.2a.8.8 0 0 0 1.2.7l8.3-5.6a.8.8 0 0 0 0-1.4l-8.3-5.6a.8.8 0 0 0-1.2.7z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="fine" data-i18n="demoNote">Press play: this is a 40-second sample, without the sound.</p>
+    </div>
+  </div>
+
+  <!-- Facts -->
+  <div class="wrap">
+    <div class="facts">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2 data-i18n="k1t">Lock your screen</h2><p data-i18n="k1d">The timer and its cues keep going with the screen locked or while you use another app.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="17.5" r="2.8"/><circle cx="17" cy="15.5" r="2.8"/><path d="M9.8 17.5V6l10-2v11.5"/></svg><h2 data-i18n="k2t">Keep your music</h2><p data-i18n="k2d">Cues play over your music or podcast. It gets quieter for a moment, then comes back.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.7 4-5.5 7.5-5.5s6.3 1.8 7.5 5.5"/></svg><h2 data-i18n="k3t">No account</h2><p data-i18n="k3d">No sign-up and no ads. Open the app, set your times and start.</p></div>
+    </div>
+  </div>
+
+  <!-- Phases -->
+  <section id="phases">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="phTitle">Every phase has its color.</h2>
+        <p data-i18n="phLead">The whole screen changes with it, so one glance is enough. The phases follow each other on their own.</p>
+      </div>
+      <ol class="phases">
+        <li data-phase="ready"><h3 lang="en">Get Ready</h3><p data-i18n="ph1">Time to put the phone down and get in position.</p><b data-i18n="ph1n">5 to 30 s</b></li>
+        <li data-phase="work"><h3 lang="en">Work</h3><p data-i18n="ph2">Your effort. A voice cue tells you to start.</p><b data-i18n="ph2n">Up to 59:59</b></li>
+        <li data-phase="rest"><h3 lang="en">Rep Rest</h3><p data-i18n="ph3">The pause between rounds of the same exercise.</p><b data-i18n="ph3n">Up to 30 min</b></li>
+        <li data-phase="next"><h3 lang="en">Next Exercise</h3><p data-i18n="ph4">A separate break to move on to the next exercise.</p><b data-i18n="ph4n">Up to 30 min</b></li>
+        <li data-phase="finished"><h3 lang="en">Finished</h3><p data-i18n="ph5">Your total time and rounds, saved in your history.</p><b data-i18n="ph5n">Done</b></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="dTitle">Set it up once.</h2>
+        <p data-i18n="dLead">Up to 20 exercises with up to 50 rounds each, and nothing to touch once you start.</p>
+      </div>
+      <ul class="details">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><h3 data-i18n="d1t">Total time, always visible</h3><p data-i18n="d1d">The length of the whole workout updates as you change any number.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.5-7 4.5v-16a1 1 0 0 1 1-1z"/></svg><h3 data-i18n="d2t">Remembers your setup</h3><p data-i18n="d2d">Open BeepFit again and your last times and rounds are still there.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l8-6.5zM13 5.5v13l8-6.5z"/></svg><h3 data-i18n="d3t">Pause or skip</h3><p data-i18n="d3d">Stop for a moment, or jump straight to the next phase.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><h3 data-i18n="d4t">Sound and haptics</h3><p data-i18n="d4d">Each has its own switch, and the workout screen has a mute button.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/></svg><h3 data-i18n="d5t">Workout history</h3><p data-i18n="d5d">Finished workouts are saved. If you stop early, you choose whether to keep it.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg><h3 data-i18n="d6t">Light and dark</h3><p data-i18n="d6d">Follows your device, or switch it on the main screen.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.8" r="1.6"/><path d="M5 9c2.3.8 4.6 1.2 7 1.2S16.700 9.800 19 9M12 10.200V14M12 14l-3 6.500M12 14l3 6.500"/></svg><h3>VoiceOver</h3><p data-i18n="d7d">Buttons, timer and progress have VoiceOver labels.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.500H4.500A1.500 1.500 0 0 1 3 19V5a1.500 1.500 0 0 1 1.500-1.500h11A1.500 1.500 0 0 1 17 5v2.500"/><rect x="14" y="10" width="7.500" height="11" rx="1.800"/></svg><h3 data-i18n="d8t">iPhone and iPad</h3><p data-i18n="d8d">One app made for both, with iOS 17 or later.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Premium -->
+  <section id="premium">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="pTitle">Start free. Stay if you like it.</h2>
+        <p data-i18n="pLead">Your first 3 completed workouts are free, with every timer setting.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-i18n="pl1t">Free</h3>
+          <p class="sum" data-i18n="pl1s">To get to know the app</p>
+          <ul>
+            <li data-i18n="pl1a">3 completed workouts</li>
+            <li data-i18n="pl1b">Your 10 most recent workouts in the history</li>
+            <li data-i18n="pl1c">Every timer setting</li>
+          </ul>
+        </div>
+        <div class="plan main">
+          <h3 data-i18n="pl2t">Monthly Pass</h3>
+          <p class="sum" data-i18n="pl2s">7 days free, then monthly</p>
+          <ul>
+            <li data-i18n="pl2a">Unlimited workouts</li>
+            <li data-i18n="pl2b">Your full workout history</li>
+            <li data-i18n="pl2c">Cancel anytime in your Apple account</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3 data-i18n="pl3t">Lifetime Pass</h3>
+          <p class="sum" data-i18n="pl3s">One payment, no subscription</p>
+          <ul>
+            <li data-i18n="pl2a">Unlimited workouts</li>
+            <li data-i18n="pl2b">Your full workout history</li>
+            <li data-i18n="pl3c">Restore it on your other devices</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine center" data-i18n="pNote">You buy Premium inside the app, which shows the price in your currency before you confirm. The free week is for new subscribers.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="faqTitle">Questions</h2></div>
+      <div class="faq">
+        <details><summary data-i18n="q1">What is BeepFit for?</summary><div class="answer"><p data-i18n="a1">Any workout that alternates effort and rest, such as HIIT, Tabata, boxing or weight training. You choose the times and the number of rounds, and BeepFit counts them for you.</p></div></details>
+        <details><summary data-i18n="q2">Does it work with the screen locked?</summary><div class="answer"><p data-i18n="a2">Yes. The timer keeps going with the screen locked or while you use another app, and the sound and voice cues play as long as Sound Effects is on. Haptic feedback works while BeepFit is open on the screen.</p></div></details>
+        <details><summary data-i18n="q3">Can I listen to music at the same time?</summary><div class="answer"><p data-i18n="a3">Yes. Start your music or podcast in any app and then your workout. The volume goes down during each cue and comes back right after. It also works with Bluetooth headphones and speakers.</p></div></details>
+        <details><summary data-i18n="q4">Is BeepFit free?</summary><div class="answer"><p data-i18n="a4">It is free to download, and the first 3 workouts you complete are free. After that, BeepFit Premium unlocks unlimited workouts, as a monthly subscription or a single payment.</p></div></details>
+        <details><summary data-i18n="q5">How many workouts does the history keep?</summary><div class="answer"><p data-i18n="a5">The free version shows your 10 most recent workouts. With Premium you see all of them, up to the 500 most recent.</p></div></details>
+        <details><summary data-i18n="q6">Where is my data stored?</summary><div class="answer"><p data-i18n="a6">On your device. BeepFit has no account and no server of its own. Read the <a href="privacy/">Privacy Policy</a> for the details.</p></div></details>
+        <details><summary data-i18n="q7">Which devices and languages does it support?</summary><div class="answer"><p data-i18n="a7">iPhone and iPad with iOS 17 or later. The app and its voice cues are in English.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <div class="wrap">
+    <div class="final" data-final>
+      <img class="app-icon" src="assets/img/icon.svg?v=202612042010" alt="" width="96" height="96">
+      <h2 data-i18n="finalTitle">Press play once.</h2>
+      <p data-i18n="finalLead">Then just train.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6756905185"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="download">Download for iPhone and iPad</span></a>
+      <div class="maker">
+        <p data-i18n="maker">Made by Carlos, a 31-year-old independent iOS developer from Brazil. Follow along on <a href="https://www.threads.net/@carlosfilhou">Threads</a>, <a href="https://x.com/carlosfilhou">X</a> or <a href="https://github.com/carlosfilhou">GitHub</a>, or <a href="support/">say hi</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img src="assets/img/icon.svg?v=202612042010" alt="" width="34" height="34"><span>BeepFit</span></a>
+        <p data-i18n="footTag">The interval timer that tells you when to work and when to rest.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footApp">App</h4>
+        <ul>
+          <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+          <li><a href="#premium">Premium</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+          <li><a href="https://apps.apple.com/app/id6756905185">App Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footHelp">Help</h4>
+        <ul>
+          <li><a href="support/" data-i18n="footSupport">Support</a></li>
+          <li><a href="privacy/" data-i18n="footPrivacy">Privacy Policy</a></li>
+          <li><a href="terms/" data-i18n="footTerms">Terms and Conditions</a></li>
+          <li><a href="mailto:carlosfilho.canal@gmail.com?subject=BeepFit" data-i18n="footContact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Carlos Augusto dos Santos Filho · <span data-i18n="footMade">Made by <a href="/">Carlos Augusto</a></span></span>
+      <span data-i18n="footSoon">Available on the App Store</span>
+    </div>
+    <p class="legal" data-i18n="footApple">Apple, iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+  </div>
+</footer>
+
+<!-- Download bar -->
+<div class="dock" data-dock inert>
+  <img src="assets/img/icon.svg?v=202612042010" alt="" width="40" height="40">
+  <p><b>BeepFit</b><span data-i18n="dockText">Interval timer</span></p>
+  <a class="btn small light" href="https://apps.apple.com/app/id6756905185" data-i18n="getApp">Get the app</a>
+  <button type="button" data-dock-close aria-label="Close" data-i18n-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</div>
+
+<script src="assets/js/t-common.js?v=202612042010"></script>
+<script src="assets/js/t-home.js?v=202612042010"></script>
+<script src="../nearbuy/assets/js/site.js?v=202611300238"></script>
+<script src="assets/js/home.js?v=202612042010"></script>
+</body>
+</html>
