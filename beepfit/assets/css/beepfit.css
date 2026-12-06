@@ -55,13 +55,6 @@ h1, h2, h3, .section-head p, .lead { text-wrap: balance; }
 /* Hero */
 .bf-hero { text-align: center; padding-top: 72px; }
 .hero-icon { width: 112px; height: 112px; margin: 0 auto 24px; border-radius: 25px; box-shadow: 0 0 0 1px var(--border); }
-.news {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 16px 5px 5px;
-  border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--border);
-  text-decoration: none; font-size: 15px; font-weight: 500;
-}
-.news b { font-weight: 600; background: var(--green); color: #08210F; border-radius: 999px; padding: 6px 13px; }
-.news:hover { background: var(--card-2); }
 .bf-hero h1 { font-size: clamp(60px, 10vw, 112px); letter-spacing: -.05em; line-height: 1; margin: 26px 0 20px; }
 .bf-hero .lead { margin: 0 auto 32px; font-size: 21px; line-height: 1.5; max-width: 31em; }
 .bf-hero > .fine { margin-top: 16px; }
