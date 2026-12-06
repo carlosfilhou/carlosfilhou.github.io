@@ -75,6 +75,12 @@
       var v = t[el.getAttribute("data-i18n-label")];
       if (v !== undefined) el.setAttribute("aria-label", v);
     });
+    // Carlos's age, from his birthday (12 March 1995), so it updates on its own.
+    document.querySelectorAll("[data-age]").forEach(function (el) {
+      var now = new Date(), age = now.getFullYear() - 1995;
+      if (now.getMonth() < 2 || (now.getMonth() === 2 && now.getDate() < 12)) age--;
+      el.textContent = age;
+    });
     document.querySelectorAll("[data-lang-block]").forEach(function (el) {
       el.hidden = el.getAttribute("data-lang-block") !== lang;
     });

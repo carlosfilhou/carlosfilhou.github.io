@@ -89,7 +89,7 @@ window.PAGE_T = {
     iconAlt: "NearBuy app icon",
     finalTitle: "Never forget the milk again.",
     finalLead: "NearBuy is coming soon to the App Store. Follow along to know the moment it's out.",
-    maker: "Made by Carlos, a 31-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, <a href=\"https://x.com/carlosfilhou\">X</a> or <a href=\"https://github.com/carlosfilhou\">GitHub</a>, or <a href=\"support/\">say hi</a>."
+    maker: "Made by Carlos, a <span data-age>31</span>-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, <a href=\"https://x.com/carlosfilhou\">X</a> or <a href=\"https://github.com/carlosfilhou\">GitHub</a>, or <a href=\"support/\">say hi</a>."
   },
   pt: {
     _title: "NearBuy – Listas de compras que lembram você perto da loja",
@@ -180,6 +180,6 @@ window.PAGE_T = {
     iconAlt: "Ícone do app NearBuy",
     finalTitle: "Nunca mais esqueça o leite.",
     finalLead: "O NearBuy chega em breve à App Store. Acompanhe para saber assim que ele sair.",
-    maker: "Feito pelo Carlos, desenvolvedor iOS independente de 31 anos, do Brasil. Acompanhe no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, no <a href=\"https://x.com/carlosfilhou\">X</a> ou no <a href=\"https://github.com/carlosfilhou\">GitHub</a>, ou <a href=\"support/\">mande um oi</a>."
+    maker: "Feito pelo Carlos, desenvolvedor iOS independente de <span data-age>31</span> anos, do Brasil. Acompanhe no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, no <a href=\"https://x.com/carlosfilhou\">X</a> ou no <a href=\"https://github.com/carlosfilhou\">GitHub</a>, ou <a href=\"support/\">mande um oi</a>."
   }
 };

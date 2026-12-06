@@ -80,7 +80,7 @@ Object.assign(PAGE_T.en, {
   a7: "iPhone and iPad with iOS 17 or later. The app and its voice cues are in English.",
   finalTitle: "Press play once.",
   finalLead: "Then just train.",
-  maker: "Made by Carlos, a 31-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, <a href=\"https://x.com/carlosfilhou\">X</a> or <a href=\"https://github.com/carlosfilhou\">GitHub</a>, or <a href=\"support/\">say hi</a>.",
+  maker: "Made by Carlos, a <span data-age>31</span>-year-old independent iOS developer from Brazil. Follow along on <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, <a href=\"https://x.com/carlosfilhou\">X</a> or <a href=\"https://github.com/carlosfilhou\">GitHub</a>, or <a href=\"support/\">say hi</a>.",
   dockText: "Interval timer",
   close: "Close"
 });
@@ -165,7 +165,7 @@ Object.assign(PAGE_T.pt, {
   a7: "iPhone e iPad com iOS 17 ou posterior. O app e os avisos de voz são em inglês.",
   finalTitle: "Aperte o play uma vez.",
   finalLead: "Depois, é só treinar.",
-  maker: "Feito pelo Carlos, desenvolvedor iOS independente de 31 anos, do Brasil. Acompanhe no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, no <a href=\"https://x.com/carlosfilhou\">X</a> ou no <a href=\"https://github.com/carlosfilhou\">GitHub</a>, ou <a href=\"support/\">mande um oi</a>.",
+  maker: "Feito pelo Carlos, desenvolvedor iOS independente de <span data-age>31</span> anos, do Brasil. Acompanhe no <a href=\"https://www.threads.net/@carlosfilhou\">Threads</a>, no <a href=\"https://x.com/carlosfilhou\">X</a> ou no <a href=\"https://github.com/carlosfilhou\">GitHub</a>, ou <a href=\"support/\">mande um oi</a>.",
   dockText: "Timer de intervalos",
   close: "Fechar"
 });
