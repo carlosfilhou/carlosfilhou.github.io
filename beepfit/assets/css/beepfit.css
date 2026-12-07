@@ -87,10 +87,10 @@ h1, h2, h3, .section-head p, .lead { text-wrap: balance; }
 .phase-name { margin: auto 0 16px; color: var(--c); font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 .demo .ring { position: relative; width: 204px; height: 204px; margin: 0 auto; display: grid; place-items: center; }
 .demo .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.demo .ring circle { fill: none; stroke-width: 6; }
+.demo .ring path { fill: none; stroke-width: 10.67; stroke-linecap: round; }
 .demo .track { stroke: rgba(0, 0, 0, .3); }
-.demo .bar { stroke: var(--c); stroke-linecap: round; }
-.demo .bar.empty { stroke: none; }
+.demo .ring .sweep, .demo .ring .head { fill: var(--c); stroke: none; }
+.demo .bar.empty { display: none; }
 .demo .ring span { color: var(--c); font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .demo .left { margin: 18px 0 0; font-size: 14px; line-height: 1.4; color: #C4C4C4; font-weight: 600; }
 .demo .left b { display: block; color: #E0E0E0; font-size: 18px; font-variant-numeric: tabular-nums; }

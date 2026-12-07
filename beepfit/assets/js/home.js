@@ -19,8 +19,17 @@
     var total = steps.reduce(function (sum, s) { return sum + SECONDS[s.phase]; }, 0);
 
     var $ = function (name) { return demo.querySelector("[data-demo-" + name + "]"); };
-    var play = $("play"), name = $("phase"), time = $("time"), ring = $("ring"), left = $("left"), leftLabel = $("left-label");
+    var play = $("play"), name = $("phase"), time = $("time"), rings = demo.querySelectorAll("[data-demo-ring]"), left = $("left"), leftLabel = $("left-label");
     var step = 0, elapsed = 0, playing = false, last = 0;
+
+    // Bar geometry, matching the bars drawn in the page (degrees clockwise from the top)
+    var LINE = 10.67, RADIUS = (200 - LINE) / 2;
+    var CAP = LINE / 2 / RADIUS * 180 / Math.PI, BAR = 40.23 - 2 * CAP;
+    var BAR_START = function (i) { return 45 * (i + 0.5) - BAR / 2; };
+    var point = function (angle, radius) {
+      var r = angle * Math.PI / 180;
+      return (100 + radius * Math.cos(r)).toFixed(2) + " " + (100 + radius * Math.sin(r)).toFixed(2);
+    };
 
     var dots = function (attr, count) {
       demo.querySelectorAll("[data-demo-" + attr + "]").forEach(function (el, i) { el.classList.toggle("on", i < count); });
@@ -45,8 +54,20 @@
       put(time, done ? "✓" : remaining);
       put(leftLabel, done ? "Total Time" : "Time Left in Workout");
       put(left, done ? total + " s" : ahead + remaining);
-      ring.setAttribute("stroke-dasharray", progress * 100 + " 100");
-      ring.classList.toggle("empty", progress === 0);
+      // Eight separate bars, like the app icon, filled one after another: a round head slides
+      // into each bar and, the moment a bar is full, starts sliding into the next one
+      rings.forEach(function (bar, i) {
+        var fill = Math.min(1, Math.max(0, progress * rings.length - i));
+        bar.classList.toggle("empty", fill === 0);
+        if (fill === 0) return;
+        var head = BAR_START(i) - 2 * CAP + fill * (BAR + 2 * CAP);
+        var from = 45 * i;
+        var a = point(head, RADIUS), b = point(from, 110), c = point(head, 110);
+        bar.querySelector(".sweep").setAttribute("d", head > from ? "M100 100L" + b + "A110 110 0 0 1 " + c + "Z" : "");
+        var dot = bar.querySelector(".head");
+        dot.setAttribute("cx", a.split(" ")[0]);
+        dot.setAttribute("cy", a.split(" ")[1]);
+      });
       dots("ex", s.ex);
       dots("rd", s.rd);
       play.setAttribute("aria-pressed", String(playing));
