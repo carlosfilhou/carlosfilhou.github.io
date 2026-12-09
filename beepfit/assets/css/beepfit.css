@@ -1,6 +1,7 @@
 /* BeepFit website. Loaded after nearbuy/assets/css/style.css, which brings the fonts,
    header, FAQ, footer and document pages. This file changes the colors and adds what
-   only BeepFit has. Phase colors are the app's own (Models/Phase.swift, dark mode). */
+   only BeepFit has. Phase colors are the app's own (Models/Phase.swift, dark mode); the -grad
+   pairs are the demo screen's background gradients (Extensions/ColorExtensions.swift, dark mode). */
 
 :root {
   --bg: #111112;            /* end of the icon's background */
@@ -16,16 +17,16 @@
   --shadow: none;
   --wrap: 1080px;
 
-  --ready: #FF9F0A;  --ready-bg: #472D03;
-  --work: #30D158;   --work-bg: #0D3B19;
-  --rest: #FF453A;   --rest-bg: #471310;
-  --next: #FFD60A;   --next-bg: #473C03;
+  --ready: #FF9F0A;  --ready-bg: #472D03;  --ready-grad: #5E2F00, #380400;
+  --work: #30D158;   --work-bg: #0D3B19;   --work-grad: #004B16, #00201E;
+  --rest: #FF453A;   --rest-bg: #471310;   --rest-grad: #750811, #380019;
+  --next: #FFD60A;   --next-bg: #473C03;   --next-grad: #5E4200, #381200;
   --finished: #BF5AF2; --finished-bg: #351944;
 }
-[data-phase="ready"] { --c: var(--ready); --cb: var(--ready-bg); }
-[data-phase="work"] { --c: var(--work); --cb: var(--work-bg); }
-[data-phase="rest"] { --c: var(--rest); --cb: var(--rest-bg); }
-[data-phase="next"] { --c: var(--next); --cb: var(--next-bg); }
+[data-phase="ready"] { --c: var(--ready); --cb: var(--ready-bg); --cg: var(--ready-grad); }
+[data-phase="work"] { --c: var(--work); --cb: var(--work-bg); --cg: var(--work-grad); }
+[data-phase="rest"] { --c: var(--rest); --cb: var(--rest-bg); --cg: var(--rest-grad); }
+[data-phase="next"] { --c: var(--next); --cb: var(--next-bg); --cg: var(--next-grad); }
 [data-phase="finished"] { --c: var(--finished); --cb: var(--finished-bg); }
 
 html { color-scheme: dark; background: var(--bg); }
@@ -70,7 +71,7 @@ h1, h2, h3, .section-head p, .lead { text-wrap: balance; }
 .phone.demo { width: min(318px, 100%); background: #050506; box-shadow: 0 0 0 1.5px #4A4A4F, 0 30px 70px -20px #000; border-radius: 54px; }
 .demo .screen {
   display: flex; flex-direction: column; aspect-ratio: 720 / 1565; border-radius: 45px; overflow: hidden;
-  padding: 0 14px 22px; background: var(--cb); transition: background-color .35s;
+  padding: 0 14px 22px; background: linear-gradient(155.3deg, var(--cg, var(--cb), var(--cb)));
 }
 .demo .status { position: relative; height: 54px; padding: 18px 0 0 24px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1; }
 .demo .status i { position: absolute; left: 50%; top: 11px; width: 88px; height: 26px; margin-left: -44px; border-radius: 13px; background: #000; }
