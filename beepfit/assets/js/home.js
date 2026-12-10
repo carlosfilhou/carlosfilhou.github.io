@@ -19,21 +19,16 @@
     var total = steps.reduce(function (sum, s) { return sum + SECONDS[s.phase]; }, 0);
 
     var $ = function (name) { return demo.querySelector("[data-demo-" + name + "]"); };
-    var play = $("play"), name = $("phase"), time = $("time"), rings = demo.querySelectorAll("[data-demo-ring]"), left = $("left"), leftLabel = $("left-label");
+    var knob = $("knob"), knobHot = $("knob-hot");
+    var play = $("play"), playText = $("play-text"), name = $("phase"), time = $("time"), unit = $("unit"), rings = demo.querySelectorAll("[data-demo-ring]"), left = $("left"), leftLabel = $("left-label");
+    var chips = demo.querySelectorAll("[data-demo-rd]"), exText = $("ex-text");
     var step = 0, elapsed = 0, playing = false, last = 0;
 
     // Bar geometry, matching the bars drawn in the page (degrees clockwise from the top)
     var LINE = 10.67, RADIUS = (200 - LINE) / 2;
-    var CAP = LINE / 2 / RADIUS * 180 / Math.PI, BAR = 40.23 - 2 * CAP;
-    var BAR_START = function (i) { return 45 * (i + 0.5) - BAR / 2; };
     var point = function (angle, radius) {
       var r = angle * Math.PI / 180;
       return (100 + radius * Math.cos(r)).toFixed(2) + " " + (100 + radius * Math.sin(r)).toFixed(2);
-    };
-
-    var dots = function (attr, count) {
-      demo.querySelectorAll("[data-demo-" + attr + "]").forEach(function (el, i) { el.classList.toggle("on", i < count); });
-      $(attr + "-text").textContent = count + " of " + (attr === "ex" ? EXERCISES : ROUNDS);
     };
 
     // Writes only what changed, so screen readers hear each phase once.
@@ -52,24 +47,30 @@
       if (demo.getAttribute("data-phase") !== phase) demo.setAttribute("data-phase", phase);
       put(name, NAMES[phase]);
       put(time, done ? "✓" : remaining);
-      put(leftLabel, done ? "Total Time" : "Time Left in Workout");
+      put(unit, done ? "" : remaining === 1 ? "Second" : "Seconds");
+      put(leftLabel, phase === "ready" ? "Get Ready" : done ? "Total Time" : "Time Left in Workout");
       put(left, done ? total + " s" : ahead + remaining);
-      // Eight separate bars, like the app icon, filled one after another: a round head slides
-      // into each bar and, the moment a bar is full, starts sliding into the next one
+      // Eight separate bars, like the app icon, filled one after another behind a round knob that
+      // goes around at a steady speed, like a clock hand, from the top back to the top
+      var front = progress * 360;
       rings.forEach(function (bar, i) {
-        var fill = Math.min(1, Math.max(0, progress * rings.length - i));
-        bar.classList.toggle("empty", fill === 0);
-        if (fill === 0) return;
-        var head = BAR_START(i) - 2 * CAP + fill * (BAR + 2 * CAP);
-        var from = 45 * i;
-        var a = point(head, RADIUS), b = point(from, 110), c = point(head, 110);
-        bar.querySelector(".sweep").setAttribute("d", head > from ? "M100 100L" + b + "A110 110 0 0 1 " + c + "Z" : "");
-        var dot = bar.querySelector(".head");
-        dot.setAttribute("cx", a.split(" ")[0]);
-        dot.setAttribute("cy", a.split(" ")[1]);
+        var from = 45 * i, to = Math.min(front, from + 45);
+        bar.classList.toggle("empty", to <= from);
+        if (to <= from) return;
+        bar.querySelector(".sweep").setAttribute("d", "M100 100L" + point(from, 110) + "A110 110 0 0 1 " + point(to, 110) + "Z");
       });
-      dots("ex", s.ex);
-      dots("rd", s.rd);
+      var at = point(front, RADIUS).split(" ");
+      [knob, knobHot].forEach(function (dot) { dot.setAttribute("cx", at[0]); dot.setAttribute("cy", at[1]); });
+      // Like the app, a rest already shows the round, or the exercise, that comes next
+      var ex = phase === "next" ? s.ex + 1 : s.ex;
+      var rd = phase === "next" ? 1 : phase === "rest" ? s.rd + 1 : s.rd;
+      chips.forEach(function (chip, i) {
+        var round = i + 1;
+        var state = done || round < rd ? "done" : round === rd ? "now" : "";
+        if (chip.className !== state) chip.className = state;
+      });
+      put(exText, "Exercise " + ex + " of " + EXERCISES);
+      put(playText, playing ? "Pause" : "Play");
       play.setAttribute("aria-pressed", String(playing));
     };
 
