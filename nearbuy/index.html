@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NearBuy – Shopping lists that remind you near the shop</title>
@@ -17,6 +17,7 @@
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="stylesheet" href="assets/css/style.css?v=202612040919">
+<link rel="stylesheet" href="assets/css/home.css?v=202612140455">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -89,19 +90,19 @@
       </div>
       <div class="features">
         <article class="feature">
-          <div class="shot"><div class="phone"><img src="assets/screens/list.webp" alt="Main list with shops and their items" data-i18n-alt="altList" loading="lazy" width="900" height="1956"></div></div>
+          <div class="shot" data-clip><div class="phone"><img src="assets/videos/list.webp" alt="Main list with shops and their items" data-i18n-alt="altList" loading="lazy" width="720" height="1564"><video src="assets/videos/list.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
           <div class="text"><h3 data-i18n="f1t">A list for every shop</h3><p data-i18n="f1d">Items live under the shop where you buy them. Check them off as you shop, drag to reorder, or move an item to another shop. You can also group them by category.</p></div>
         </article>
         <article class="feature">
-          <div class="shot glow"><div class="phone"><img src="assets/screens/distance.webp" alt="Choosing the reminder distance on a map" data-i18n-alt="altDistance" loading="lazy" width="900" height="1956"></div></div>
+          <div class="shot glow" data-clip><div class="phone"><img src="assets/videos/distance.webp" alt="Choosing the reminder distance on a map" data-i18n-alt="altDistance" loading="lazy" width="720" height="1564"><video src="assets/videos/distance.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
           <div class="text"><h3 data-i18n="f2t">Choose the distance</h3><p data-i18n="f2d">Get reminded anywhere from 200 m to 1 km before you reach the shop, and give each shop its own distance.</p></div>
         </article>
         <article class="feature">
-          <div class="shot"><div class="phone"><img src="assets/screens/add-shop.webp" alt="Searching for a shop on the map" data-i18n-alt="altAdd" loading="lazy" width="900" height="1956"></div></div>
+          <div class="shot" data-clip><div class="phone"><img src="assets/videos/add-shop.webp" alt="Searching for a shop on the map" data-i18n-alt="altAdd" loading="lazy" width="720" height="1564"><video src="assets/videos/add-shop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
           <div class="text"><h3 data-i18n="f3t">Find shops on the map</h3><p data-i18n="f3d">Search for shops near you or by name, compare branches by address, and save the one you actually go to.</p></div>
         </article>
         <article class="feature">
-          <div class="shot"><div class="phone"><img src="assets/screens/reminder-info.webp" alt="A speech balloon explaining the shop's reminder" data-i18n-alt="altInfo" loading="lazy" width="900" height="1956"></div></div>
+          <div class="shot" data-clip><div class="phone"><img src="assets/videos/reminder-info.webp" alt="A speech balloon explaining the shop's reminder" data-i18n-alt="altInfo" loading="lazy" width="720" height="1564"><video src="assets/videos/reminder-info.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
           <div class="text"><h3 data-i18n="f4t">See if a reminder is on</h3><p data-i18n="f4d">A bell badge on each shop shows whether its reminder is on. Tap it to see the reminder's distance, or what is stopping it.</p></div>
         </article>
       </div>
@@ -248,7 +249,8 @@
   </div>
 </footer>
 
-<script src="assets/js/t-home.js?v=202612140233"></script>
+<script src="assets/js/t-home.js?v=202612140455"></script>
 <script src="assets/js/site.js?v=202612061759"></script>
+<script src="assets/js/home.js?v=202612140455"></script>
 </body>
 </html>
