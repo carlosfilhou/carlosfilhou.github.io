@@ -79,7 +79,7 @@ What the app stores, what never leaves the iPhone, and how location is used. The
 
 ### 🏃 BeepFit
 
-- **Home:** a sample workout you can play in the page, the five phases and their colors, the features, Premium and common questions.
+- **Home:** the app working inside a phone, where you choose the times, hold play and follow the workout with the voice and the beeps, plus the five phases and their colors, the features, Premium and common questions.
 - **Support, privacy and terms:** same layout as NearBuy.
 - It reuses NearBuy's `style.css` and `site.js`, so a change to either one reaches both sites.
 
@@ -109,8 +109,11 @@ carlosfilhou.github.io/
 │   ├── support/  privacy/  terms/
 │   └── assets/
 │       ├── js/t-*.js           page text, EN and PT (t-common.js is the footer)
-│       ├── js/home.js          sample workout and download bar
+│       ├── js/demo.js          the app working in the home page's phone
+│       ├── js/home.js          download bar
 │       ├── css/beepfit.css     BeepFit's colors, on top of NearBuy's style.css
+│       ├── css/demo.css        the screens shown in that phone
+│       ├── audio/*.m4a         the app's voice recordings, played by demo.js
 │       └── img/                icons
 ├── AGENTS.md               ← rules for AI agents working on this repository
 ├── CLAUDE.md               ← loads AGENTS.md in Claude Code

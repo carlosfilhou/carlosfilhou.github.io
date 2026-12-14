@@ -78,79 +78,6 @@ h1, h2, h3, .section-head p, .lead { text-wrap: balance; }
 .bf-hero .lead { margin: 0 auto 32px; font-size: 21px; line-height: 1.5; max-width: 31em; }
 .bf-hero > .fine { margin-top: 16px; }
 
-/* Sample workout */
-.stage { position: relative; margin-top: 72px; padding-bottom: 24px; }
-.stage::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: min(920px, 100% + 32px); height: 720px;
-  transform: translate(-50%, -54%); pointer-events: none;
-  background: radial-gradient(closest-side, var(--cb), transparent); transition: opacity .4s;
-}
-.stage .phone { margin: 0 auto 28px; }
-.phone.demo { width: min(318px, 100%); background: #050506; box-shadow: 0 0 0 1.5px #4A4A4F, 0 30px 70px -20px #000; border-radius: 54px; }
-.demo .screen {
-  display: flex; flex-direction: column; aspect-ratio: 720 / 1565; border-radius: 45px; overflow: hidden;
-  padding: 0 14px 22px;
-  background: radial-gradient(120% 60% at 50% 0%, rgba(var(--cr), .26), rgba(var(--cr), .09) 42%, rgba(var(--cr), 0) 78%), #000;
-}
-/* The workout summary has the navy glow of the app's other screens */
-[data-phase="finished"] .demo .screen {
-  background: radial-gradient(120% 60% at 50% 0%, var(--navy), rgba(0, 16, 31, .52) 42%, rgba(0, 16, 31, 0) 78%), #000;
-}
-.demo .status { position: relative; height: 54px; padding: 18px 0 0 24px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1; }
-.demo .status i { position: absolute; left: 50%; top: 11px; width: 88px; height: 26px; margin-left: -44px; border-radius: 13px; background: #000; }
-/* Spaced capitals: text-indent balances the letter spacing after the last letter */
-.demo .label { margin: 0; color: #A8A8A8; font-size: 9px; font-weight: 600; line-height: 1.4; letter-spacing: .22em; text-indent: .22em; text-transform: uppercase; }
-.demo .top { min-height: 62px; margin-top: 6px; }
-.demo .left { display: block; margin-top: 4px; color: #E0E0E0; font-size: 16px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.demo .hint { display: none; max-width: 220px; margin: 8px auto 0; color: #A8A8A8; font-size: 11px; line-height: 1.4; }
-[data-phase="ready"] .demo .left { display: none; }
-[data-phase="ready"] .demo .hint { display: block; }
-[data-phase="ready"] .demo .rounds, [data-phase="ready"] .demo .pill { visibility: hidden; }
-/* Kept for screen readers, which still hear "Get Ready" */
-[data-phase="ready"] .demo .phase-name { opacity: 0; }
-.demo .ring { position: relative; width: 216px; height: 216px; margin: 22px auto 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.demo .ring .disc { position: absolute; inset: 10%; border-radius: 50%; background: radial-gradient(circle at 50% 28%, #1A1A1D, #111113 55%, #0A0A0B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
-.demo .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.demo .ring .bars { overflow: visible; filter: drop-shadow(0 0 2px rgba(var(--cr), .9)) drop-shadow(0 0 8px rgba(var(--cr), .7)); }
-.demo .ring path { fill: none; stroke-width: 10.67; stroke-linecap: round; }
-.demo .track { stroke: #1B1B1E; }
-.demo .ring .sweep, .demo .ring .knob { fill: var(--c); stroke: none; }
-.demo .ring .knob-hot { fill: rgba(255, 255, 255, .6); }
-.demo .bar.empty { display: none; }
-.demo .ring .time { position: relative; color: #fff; font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgba(255, 255, 255, .18); }
-.demo .ring .unit, .demo .ring .phase-name { position: relative; margin: 7px 0 0; color: #A8A8A8; font-size: 9.5px; font-weight: 600; line-height: 1.2; letter-spacing: .27em; text-indent: .27em; text-transform: uppercase; }
-.demo .ring .phase-name { margin-top: 4px; color: var(--c); font-weight: 700; text-shadow: 0 0 8px rgba(var(--cr), .6); }
-.demo .rounds { margin-top: 22px; }
-.demo .rounds span { display: flex; justify-content: center; gap: 9px; margin-top: 6px; }
-.demo .rounds i {
-  display: grid; place-items: center; width: 35px; height: 35px; box-sizing: border-box; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .09); background: #141416; color: #A8A8A8;
-  font-size: 12.5px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums;
-}
-.demo .rounds i.done { border-color: rgba(var(--i-blue), .4); background: rgba(var(--i-blue), .16); color: rgb(var(--i-blue)); }
-.demo .rounds i.now { border: 1.5px solid rgb(var(--i-blue)); background: #000; color: rgb(var(--i-blue)); box-shadow: 0 0 8px rgba(var(--i-blue), .6), inset 0 0 6px rgba(var(--i-blue), .25); }
-.demo .pill {
-  display: flex; align-items: center; align-self: center; gap: 9px; height: 32px; box-sizing: border-box; margin: 13px 0 0; padding: 0 15px 0 12px;
-  border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; background: #141416; color: #E0E0E0; font-size: 11.5px; font-weight: 600;
-}
-.demo .pill i { width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--i-purple)); box-shadow: 0 0 6px rgba(var(--i-purple), .7); }
-.demo .controls { display: flex; align-items: center; gap: 10px; margin-top: auto; }
-.demo .controls button {
-  display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .09);
-  border-radius: 50%; background: #141416; color: #E0E0E0; cursor: pointer;
-}
-.demo .controls svg { width: 17px; height: 17px; }
-.demo .controls .play {
-  display: flex; flex: 1; justify-content: center; align-items: center; gap: 9px; height: 43px; border: 0; border-radius: 22px;
-  background: var(--c); color: #000; font-family: inherit; font-size: 12.5px; font-weight: 600;
-  box-shadow: 0 0 9px rgba(var(--cr), .55), 0 9px 32px rgba(var(--cr), .35);
-}
-.demo .controls .play svg { width: 20px; height: 20px; box-sizing: border-box; padding: 5px; border-radius: 50%; background: #000; color: var(--c); }
-.demo .play .i-pause, .demo .play[aria-pressed="true"] .i-play { display: none; }
-.demo .play[aria-pressed="true"] .i-pause { display: block; }
-.demo .controls button:focus-visible { border-radius: 50%; outline-color: #fff; }
-.demo .controls .play:focus-visible { border-radius: 22px; }
-
 /* Three facts */
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 72px; padding: 56px 0; border: solid var(--border); border-width: 1px 0; }
 /* Tinted icons, like the app's summary: the color on a circle of the same color at 20% */
@@ -181,7 +108,7 @@ h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; }
 .phases p { margin: 0; color: rgba(255, 255, 255, .78); font-size: 16px; line-height: 1.45; }
 .phases b { margin-top: auto; padding-top: 20px; color: var(--c); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 
-/* Screenshots: the same black phone as the sample workout */
+/* Screenshots: the same black phone as the app at the top */
 #screens .gallery { scrollbar-color: var(--track) transparent; }
 .gallery .phone { background: #050506; box-shadow: 0 0 0 1.5px #3A3A3F, 0 30px 60px -24px #000; }
 .gallery .phone > img { background: #000; }
@@ -272,7 +199,6 @@ h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; }
   .bf-hero { padding-top: 44px; }
   .hero-icon { width: 100px; height: 100px; border-radius: 22px; }
   .bf-hero .lead { font-size: 19px; }
-  .stage { margin-top: 52px; }
   .facts { margin-top: 44px; padding: 44px 0; }
   section { padding-top: 96px; }
   .section-head { margin-bottom: 40px; }
@@ -293,5 +219,5 @@ h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; }
   .site-footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage::before, .demo .screen, .dock, .btn { transition: none; }
+  .dock, .btn { transition: none; }
 }

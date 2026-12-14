@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BeepFit – Interval timer for iPhone and iPad</title>
@@ -17,7 +17,8 @@
 <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="stylesheet" href="../nearbuy/assets/css/style.css?v=202612040919">
-<link rel="stylesheet" href="assets/css/beepfit.css?v=202612140213">
+<link rel="stylesheet" href="assets/css/beepfit.css?v=202612140405">
+<link rel="stylesheet" href="assets/css/demo.css?v=202612140405">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -49,30 +50,122 @@
     <a class="btn" href="https://apps.apple.com/app/id6756905185"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="download">Download for iPhone and iPad</span></a>
     <p class="fine" data-i18n="heroFine">Free to download. No account. Requires iOS 17 or later.</p>
 
-    <!-- Sample workout: assets/js/home.js runs it. The words on the screen stay in English, like the app. -->
-    <div class="stage" data-demo data-phase="ready">
+    <!-- The app, working: assets/js/demo.js runs it and assets/css/demo.css draws it. The words on the screen stay in English, like the app. -->
+    <div class="stage" data-demo data-phase="home">
+      <p class="demo-note" data-i18n="demoNote">Try it here, with sound. Choose your times, then press and hold play.</p>
       <div class="phone demo">
+        <svg class="sprite" aria-hidden="true"><defs>
+        <path id="bf-play" d="M23.34 -63.57L57.89 -42.66C62 -40.18 63.31 -34.84 60.82 -30.73C60.1 -29.53 59.09 -28.53 57.89 -27.8L23.34 -6.89C19.24 -4.4 13.9 -5.72 11.41 -9.82C10.59 -11.18 10.16 -12.73 10.16 -14.32L10.16 -56.14C10.16 -60.94 14.05 -64.83 18.84 -64.83C20.43 -64.83 21.98 -64.39 23.34 -63.57Z"/>
+        <path id="bf-pause" d="M25.16 -56.15L25.16 -14.31C25.16 -9.29 21.1 -5.22 16.08 -5.22L16.08 -5.22C11.06 -5.22 7 -9.29 7 -14.31L7 -56.15C7 -61.17 11.06 -65.23 16.08 -65.23L16.08 -65.23C21.1 -65.23 25.16 -61.17 25.16 -56.15ZM55.96 -56.15L55.96 -14.31C55.96 -9.29 51.89 -5.22 46.88 -5.22L46.87 -5.22C41.86 -5.22 37.79 -9.29 37.79 -14.31L37.79 -56.15C37.79 -61.17 41.86 -65.23 46.87 -65.23L46.88 -65.23C51.89 -65.23 55.96 -61.17 55.96 -56.15Z"/>
+        <path id="bf-home" d="M51.68 -70.61L81.48 -46.28C83.31 -44.79 84.38 -42.54 84.38 -40.17L84.38 -8.38C84.38 -3.15 80.14 1.09 74.91 1.09L54.89 1.09C55.33 -0.01 55.56 -1.21 55.56 -2.46L55.56 -18.25C55.56 -23.7 51.14 -28.12 45.69 -28.12L45.69 -28.12C40.24 -28.12 35.82 -23.7 35.82 -18.25L35.82 -2.46C35.82 -1.21 36.05 -0.01 36.49 1.09L16.48 1.09C11.24 1.09 7 -3.15 7 -8.38L7 -40.17C7 -42.54 8.07 -44.79 9.9 -46.28L26.35 -59.71L39.7 -70.61C43.19 -73.45 48.19 -73.45 51.68 -70.61Z"/>
+        <path id="bf-next" d="M68.59 -56.94L68.59 -13.52C68.59 -9.81 65.59 -6.8 61.88 -6.8L61.87 -6.8C58.17 -6.8 55.17 -9.81 55.17 -13.52L55.17 -56.94C55.17 -60.65 58.17 -63.66 61.87 -63.66L61.88 -63.66C65.59 -63.66 68.59 -60.65 68.59 -56.94ZM21.73 -53.83L37.81 -43.11C42.17 -40.21 43.34 -34.33 40.44 -29.97C39.75 -28.93 38.85 -28.04 37.81 -27.35L21.73 -16.62C17.38 -13.72 11.49 -14.9 8.59 -19.25C7.55 -20.81 7 -22.64 7 -24.51L7 -45.95C7 -51.18 11.24 -55.43 16.48 -55.43C18.35 -55.43 20.17 -54.87 21.73 -53.83Z"/>
+        <path id="bf-sound-on" d="M72.72 -58.58C84.05 -45.07 84.05 -25.39 72.72 -11.88C71.32 -10.21 68.83 -9.99 67.16 -11.4C65.49 -12.8 65.27 -15.29 66.68 -16.96C75.54 -27.53 75.54 -42.93 66.68 -53.5C65.27 -55.17 65.49 -57.66 67.16 -59.06C68.83 -60.46 71.32 -60.25 72.72 -58.58ZM42.82 -56.14C43.65 -55.14 44.11 -53.88 44.11 -52.58L44.11 -17.88C44.11 -14.82 41.64 -12.35 38.58 -12.35C37.28 -12.35 36.02 -12.81 35.03 -13.64L25.03 -22.04C24.61 -22.4 24.07 -22.6 23.51 -22.6L13.32 -22.6C9.83 -22.6 7 -25.42 7 -28.91L7 -41.55C7 -45.03 9.83 -47.86 13.32 -47.86L23.51 -47.86C24.07 -47.86 24.61 -48.06 25.03 -48.42L35.03 -56.82C37.37 -58.78 40.85 -58.48 42.82 -56.14ZM64.25 -35.23C64.25 -31.96 61.59 -29.31 58.32 -29.31C55.05 -29.31 52.4 -31.96 52.4 -35.23C52.4 -38.5 55.05 -41.15 58.32 -41.15C61.59 -41.15 64.25 -38.5 64.25 -35.23Z"/>
+        <path id="bf-sound-off" d="M42.82 -56.14C43.65 -55.14 44.11 -53.88 44.11 -52.58L44.11 -17.88C44.11 -14.82 41.64 -12.35 38.58 -12.35C37.28 -12.35 36.02 -12.81 35.03 -13.64L25.03 -22.04C24.61 -22.4 24.07 -22.6 23.51 -22.6L13.32 -22.6C9.83 -22.6 7 -25.42 7 -28.91L7 -41.55C7 -45.03 9.83 -47.86 13.32 -47.86L23.51 -47.86C24.07 -47.86 24.61 -48.06 25.03 -48.42L35.03 -56.82C37.37 -58.78 40.85 -58.48 42.82 -56.14ZM81.59 -49.13C83.16 -47.61 83.21 -45.11 81.7 -43.54L73.68 -35.23L81.7 -26.92C83.21 -25.35 83.16 -22.85 81.59 -21.33C80.02 -19.82 77.53 -19.87 76.01 -21.43L68.19 -29.54L60.38 -21.43C58.86 -19.87 56.36 -19.82 54.79 -21.33C53.22 -22.85 53.18 -25.35 54.69 -26.92L62.71 -35.23L54.69 -43.54C53.18 -45.11 53.22 -47.61 54.79 -49.13C56.36 -50.64 58.86 -50.59 60.38 -49.02L68.19 -40.92L76.01 -49.02C77.53 -50.59 80.02 -50.64 81.59 -49.13Z"/>
+        <path id="bf-chevron" d="M15.76 -67.28L44.19 -38.86C46.19 -36.85 46.19 -33.6 44.19 -31.6L15.76 -3.17C13.76 -1.17 10.51 -1.17 8.5 -3.17C6.5 -5.18 6.5 -8.43 8.5 -10.43L33.3 -35.23L8.5 -60.03C6.5 -62.03 6.5 -65.28 8.5 -67.28C10.51 -69.29 13.76 -69.29 15.76 -67.28Z"/>
+        <path id="bf-info" d="M85.96 -35.23C85.96 -13.43 68.28 4.25 46.48 4.25C24.68 4.25 7 -13.43 7 -35.23C7 -57.03 24.68 -74.71 46.48 -74.71C68.28 -74.71 85.96 -57.03 85.96 -35.23ZM14.9 -35.23C14.9 -17.79 29.04 -3.65 46.48 -3.65C63.92 -3.65 78.06 -17.79 78.06 -35.23C78.06 -52.67 63.92 -66.81 46.48 -66.81C29.04 -66.81 14.9 -52.67 14.9 -35.23ZM50.82 -39.18L50.82 -17.07C50.82 -14.67 48.88 -12.73 46.48 -12.73C44.08 -12.73 42.14 -14.67 42.14 -17.07L42.14 -39.18C42.14 -41.58 44.08 -43.52 46.48 -43.52C48.88 -43.52 50.82 -41.58 50.82 -39.18ZM52.01 -52.6C52.01 -49.55 49.53 -47.07 46.48 -47.07C43.43 -47.07 40.95 -49.55 40.95 -52.6C40.95 -55.65 43.43 -58.13 46.48 -58.13C49.53 -58.13 52.01 -55.65 52.01 -52.6Z"/>
+        <path id="bf-close" d="M61.56 -61.76C63.56 -59.75 63.56 -56.5 61.56 -54.5L42.29 -35.23L61.56 -15.96C63.56 -13.96 63.56 -10.71 61.56 -8.7C59.55 -6.7 56.3 -6.7 54.3 -8.7L35.03 -27.97L15.76 -8.7C13.76 -6.7 10.51 -6.7 8.5 -8.7C6.5 -10.71 6.5 -13.96 8.5 -15.96L27.77 -35.23L8.5 -54.5C6.5 -56.5 6.5 -59.75 8.5 -61.76C10.51 -63.76 13.76 -63.76 15.76 -61.76L35.03 -42.49L54.3 -61.76C56.3 -63.76 59.55 -63.76 61.56 -61.76Z"/>
+        <path id="bf-completed" d="M85.96 -35.23C85.96 -13.43 68.28 4.25 46.48 4.25C24.68 4.25 7 -13.43 7 -35.23C7 -57.03 24.68 -74.71 46.48 -74.71C68.28 -74.71 85.96 -57.03 85.96 -35.23ZM61.64 -51.32L40.67 -28.33L31.05 -37.39C28.98 -39.33 25.73 -39.23 23.79 -37.17C21.85 -35.1 21.95 -31.86 24.01 -29.91L37.44 -17.28C39.52 -15.31 42.81 -15.44 44.75 -17.56L69.22 -44.41C71.13 -46.5 70.98 -49.75 68.89 -51.66C66.79 -53.57 63.55 -53.42 61.64 -51.32Z"/>
+        <path id="bf-get-ready" d="M67.52 -8.48C68.73 -6.66 68.24 -4.21 66.42 -3.01C62.24 -0.23 57.57 1.71 52.65 2.7C50.51 3.13 48.43 1.75 48 -0.39C47.57 -2.53 48.95 -4.61 51.09 -5.04C55 -5.83 58.73 -7.37 62.05 -9.58C63.87 -10.79 66.32 -10.29 67.52 -8.48ZM27.96 -9.58C31.29 -7.37 35.01 -5.83 38.92 -5.04C41.06 -4.61 42.44 -2.53 42.01 -0.39C41.58 1.75 39.5 3.13 37.36 2.7C32.45 1.71 27.77 -0.23 23.59 -3.01C21.78 -4.21 21.28 -6.66 22.49 -8.48C23.7 -10.29 26.15 -10.79 27.96 -9.58ZM79.84 -32.24C81.98 -31.81 83.37 -29.72 82.93 -27.59C81.94 -22.67 80.01 -17.99 77.23 -13.82C76.02 -12 73.57 -11.51 71.76 -12.71C69.94 -13.92 69.45 -16.37 70.65 -18.19C72.86 -21.51 74.41 -25.23 75.19 -29.15C75.62 -31.28 77.71 -32.67 79.84 -32.24ZM14.82 -29.15C15.61 -25.23 17.15 -21.51 19.36 -18.19C20.57 -16.37 20.07 -13.92 18.26 -12.71C16.44 -11.51 13.99 -12 12.78 -13.82C10.01 -17.99 8.07 -22.67 7.08 -27.59C6.65 -29.72 8.03 -31.81 10.17 -32.24C12.31 -32.67 14.39 -31.28 14.82 -29.15ZM49.35 -54.97L49.35 -40.85C51.03 -39.55 52.11 -37.52 52.11 -35.23C52.11 -31.3 48.93 -28.12 45.01 -28.12C41.08 -28.12 37.9 -31.3 37.9 -35.23C37.9 -37.52 38.98 -39.55 40.66 -40.85L40.66 -54.97C40.66 -57.37 42.61 -59.31 45.01 -59.31C47.4 -59.31 49.35 -57.37 49.35 -54.97ZM77.23 -56.64C80.01 -52.47 81.94 -47.79 82.93 -42.87C83.37 -40.74 81.98 -38.65 79.84 -38.22C77.71 -37.79 75.62 -39.18 75.19 -41.31C74.41 -45.23 72.86 -48.95 70.65 -52.27C69.45 -54.09 69.94 -56.54 71.76 -57.75C73.57 -58.95 76.02 -58.46 77.23 -56.64ZM18.26 -57.75C20.07 -56.54 20.57 -54.09 19.36 -52.27C17.15 -48.95 15.61 -45.23 14.82 -41.31C14.39 -39.18 12.31 -37.79 10.17 -38.22C8.03 -38.65 6.65 -40.74 7.08 -42.87C8.07 -47.79 10.01 -52.47 12.78 -56.64C13.99 -58.46 16.44 -58.95 18.26 -57.75ZM52.65 -73.16C57.57 -72.17 62.24 -70.23 66.42 -67.45C68.24 -66.25 68.73 -63.8 67.52 -61.98C66.32 -60.16 63.87 -59.67 62.05 -60.88C58.73 -63.09 55 -64.63 51.09 -65.42C48.95 -65.85 47.57 -67.93 48 -70.07C48.43 -72.2 50.51 -73.59 52.65 -73.16ZM42.01 -70.07C42.44 -67.93 41.06 -65.85 38.92 -65.42C35.01 -64.63 31.29 -63.09 27.96 -60.88C26.15 -59.67 23.7 -60.16 22.49 -61.98C21.28 -63.8 21.78 -66.25 23.59 -67.45C27.77 -70.23 32.45 -72.17 37.36 -73.16C39.5 -73.59 41.58 -72.2 42.01 -70.07Z"/>
+        <path id="bf-voice" d="M63.95 -55C63.95 -63.81 56.81 -70.94 48 -70.94C39.19 -70.94 32.05 -63.81 32.05 -55C32.05 -46.19 39.19 -39.05 48 -39.05C56.81 -39.05 63.95 -46.19 63.95 -55ZM56.05 -55C56.05 -50.55 52.45 -46.95 48 -46.95C43.55 -46.95 39.95 -50.55 39.95 -55C39.95 -59.45 43.55 -63.05 48 -63.05C52.45 -63.05 56.05 -59.45 56.05 -55ZM73.94 -7C73.94 -21.33 62.33 -32.95 48 -32.95C33.67 -32.95 22.05 -21.33 22.05 -7C22.05 -4.82 23.82 -3.06 26 -3.06C28.18 -3.06 29.95 -4.82 29.95 -7C29.95 -16.97 38.03 -25.05 48 -25.05C57.97 -25.05 66.06 -16.97 66.06 -7C66.06 -4.82 67.82 -3.06 70 -3.06C72.18 -3.05 73.94 -4.82 73.94 -7ZM75.94 -27.54C82.61 -38.22 82.61 -51.78 75.94 -62.46C74.78 -64.31 72.35 -64.87 70.5 -63.71C68.66 -62.56 68.09 -60.12 69.25 -58.28C74.32 -50.15 74.32 -39.85 69.25 -31.72C68.09 -29.88 68.66 -27.44 70.5 -26.29C72.35 -25.13 74.78 -25.69 75.94 -27.54ZM86.46 -18.07C97.77 -34.24 97.77 -55.76 86.46 -71.93C85.21 -73.71 82.75 -74.15 80.96 -72.9C79.18 -71.65 78.74 -69.19 79.99 -67.4C89.41 -53.95 89.41 -36.05 79.99 -22.6C78.74 -20.81 79.18 -18.35 80.96 -17.1C82.75 -15.85 85.21 -16.29 86.46 -18.07ZM20.06 -62.46C13.39 -51.78 13.39 -38.22 20.06 -27.54C21.22 -25.69 23.65 -25.13 25.5 -26.29C27.34 -27.44 27.91 -29.88 26.75 -31.72C21.68 -39.85 21.68 -50.15 26.75 -58.28C27.91 -60.12 27.34 -62.56 25.5 -63.71C23.65 -64.87 21.22 -64.31 20.06 -62.46ZM9.54 -71.93C-1.77 -55.76 -1.77 -34.24 9.54 -18.07C10.79 -16.29 13.25 -15.85 15.04 -17.1C16.82 -18.35 17.26 -20.81 16.01 -22.6C6.59 -36.05 6.59 -53.95 16.01 -67.4C17.26 -69.19 16.82 -71.65 15.04 -72.9C13.25 -74.15 10.79 -73.71 9.54 -71.93Z"/>
+        </defs></svg>
         <div class="screen" lang="en">
-          <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
-          <div class="top" aria-hidden="true"><p class="label" data-demo-left-label>Time Left in Workout</p><b class="left" data-demo-left>40</b><p class="hint">You can lock your phone or switch apps. BeepFit will tell you when it’s time to train and rest.</p></div>
-          <div class="ring">
-            <i class="disc" aria-hidden="true"></i>
-            <svg class="tracks" viewBox="0 0 200 200" aria-hidden="true"><path class="track" d="M194.21 109.26A94.67 94.67 0 0 1 173.17 160.07"/><path class="track" d="M160.07 173.17A94.67 94.67 0 0 1 109.26 194.21"/><path class="track" d="M90.74 194.21A94.67 94.67 0 0 1 39.93 173.17"/><path class="track" d="M26.83 160.07A94.67 94.67 0 0 1 5.79 109.26"/><path class="track" d="M5.79 90.74A94.67 94.67 0 0 1 26.83 39.93"/><path class="track" d="M39.93 26.83A94.67 94.67 0 0 1 90.74 5.79"/><path class="track" d="M109.26 5.79A94.67 94.67 0 0 1 160.07 26.83"/><path class="track" d="M173.17 39.93A94.67 94.67 0 0 1 194.21 90.74"/></svg>
-            <svg class="bars" viewBox="0 0 200 200" aria-hidden="true"><defs><mask id="bf-bar-0" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M194.21 109.26A94.67 94.67 0 0 1 173.17 160.07"/></mask><mask id="bf-bar-1" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M160.07 173.17A94.67 94.67 0 0 1 109.26 194.21"/></mask><mask id="bf-bar-2" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M90.74 194.21A94.67 94.67 0 0 1 39.93 173.17"/></mask><mask id="bf-bar-3" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M26.83 160.07A94.67 94.67 0 0 1 5.79 109.26"/></mask><mask id="bf-bar-4" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M5.79 90.74A94.67 94.67 0 0 1 26.83 39.93"/></mask><mask id="bf-bar-5" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M39.93 26.83A94.67 94.67 0 0 1 90.74 5.79"/></mask><mask id="bf-bar-6" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M109.26 5.79A94.67 94.67 0 0 1 160.07 26.83"/></mask><mask id="bf-bar-7" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path stroke="#fff" d="M173.17 39.93A94.67 94.67 0 0 1 194.21 90.74"/></mask></defs><g class="bar empty" data-demo-ring mask="url(#bf-bar-0)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-1)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-2)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-3)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-4)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-5)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-6)"><path class="sweep" d=""/></g><g class="bar empty" data-demo-ring mask="url(#bf-bar-7)"><path class="sweep" d=""/></g><circle class="knob" data-demo-knob r="9.15" cx="194.67" cy="100"/><circle class="knob-hot" data-demo-knob-hot r="3.05" cx="194.67" cy="100"/></svg>
-            <span class="time" data-demo-time aria-hidden="true">5</span>
-            <span class="unit" data-demo-unit aria-hidden="true">Seconds</span>
-            <p class="phase-name" data-demo-phase aria-live="polite">Get Ready</p>
-          </div>
-          <div class="rounds" aria-hidden="true"><p class="label">Rounds</p><span><i data-demo-rd>1</i><i data-demo-rd>2</i></span></div>
-          <p class="pill" aria-hidden="true"><i></i><span data-demo-ex-text>Exercise 1 of 2</span></p>
-          <div class="controls">
-            <button type="button" data-demo-restart aria-label="Restart the sample" data-i18n-label="demoRestart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 4v4.5h4.5"/></svg></button>
-            <button type="button" class="play" data-demo-play aria-pressed="false" aria-label="Play the sample workout" data-i18n-label="demoPlay"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg><span data-demo-play-text>Play</span></button>
-            <button type="button" data-demo-skip aria-label="Skip to the next phase" data-i18n-label="demoSkip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.4v11.2a.8.8 0 0 0 1.2.7l8.3-5.6a.8.8 0 0 0 0-1.4L4.2 5.7a.8.8 0 0 0-1.2.7z"/><path d="M12.5 6.4v11.2a.8.8 0 0 0 1.2.7l8.3-5.6a.8.8 0 0 0 0-1.4l-8.3-5.6a.8.8 0 0 0-1.2.7z"/></svg></button>
+          <div class="app" data-app>
+
+            <div class="view home" data-view="home">
+              <button type="button" class="gear" data-open-settings aria-label="Settings"><svg viewBox="1.7 1.4 20.6 21.2" aria-hidden="true"><path d="M14.5 3L14.5 4.8C14.5 5.02 14.46 5.23 14.37 5.42C15.16 5.7 15.88 6.12 16.51 6.66C16.63 6.49 16.79 6.35 16.99 6.23L18.54 5.33C19.31 4.89 20.29 5.16 20.73 5.92L21.63 7.48C22.07 8.24 21.81 9.22 21.04 9.67L20.26 10.12L19.49 10.57C19.3 10.67 19.09 10.74 18.89 10.77C18.96 11.17 19 11.58 19 12C19 12.42 18.96 12.83 18.88 13.23C19.09 13.26 19.29 13.32 19.49 13.43L21.04 14.33C21.81 14.78 22.07 15.76 21.63 16.52L20.73 18.08C20.29 18.84 19.31 19.11 18.54 18.67L17.76 18.22L16.99 17.77C16.8 17.66 16.64 17.51 16.51 17.35C15.89 17.88 15.16 18.3 14.38 18.58C14.46 18.77 14.5 18.98 14.5 19.2L14.5 21C14.5 21.88 13.78 22.6 12.9 22.6L11.1 22.6C10.22 22.6 9.5 21.88 9.5 21L9.5 19.2C9.5 18.98 9.54 18.77 9.63 18.58C8.84 18.3 8.12 17.88 7.49 17.34C7.37 17.51 7.21 17.65 7.01 17.77L5.46 18.67C4.69 19.11 3.71 18.84 3.27 18.08L2.37 16.52C1.93 15.76 2.19 14.78 2.96 14.33L3.74 13.88L4.51 13.43C4.7 13.33 4.91 13.26 5.11 13.23C5.04 12.83 5 12.42 5 12C5 11.58 5.04 11.17 5.11 10.77C4.91 10.74 4.7 10.67 4.51 10.57L2.96 9.67C2.19 9.22 1.93 8.24 2.37 7.48L3.27 5.92C3.71 5.16 4.69 4.89 5.46 5.33L6.24 5.78L7.01 6.23C7.21 6.35 7.37 6.49 7.49 6.66C8.12 6.12 8.84 5.7 9.63 5.42C9.54 5.23 9.5 5.02 9.5 4.8L9.5 3C9.5 2.12 10.22 1.4 11.1 1.4L12.9 1.4C13.78 1.4 14.5 2.12 14.5 3ZM8.8 12C8.8 13.77 10.23 15.2 12 15.2C13.77 15.2 15.2 13.77 15.2 12C15.2 10.23 13.77 8.8 12 8.8C10.23 8.8 8.8 10.23 8.8 12Z"/></svg></button>
+              <img class="logo" src="assets/img/logo-white.png" alt="BeepFit" width="32" height="32">
+              <button type="button" class="info" data-info aria-expanded="false">Workout Time <svg viewBox="7 -74.71 78.96 78.96" aria-hidden="true"><use href="#bf-info"/></svg></button>
+              <p class="total"><span data-total>1:11</span></p>
+              <button type="button" class="start" data-start aria-label="Start workout"><canvas data-hold-bars aria-hidden="true"></canvas><svg viewBox="10.16 -64.83 51.92 59.20" aria-hidden="true"><use href="#bf-play"/></svg></button>
+              <div class="cards">
+                <button type="button" data-edit="work" data-phase="work"><canvas data-icon="work" aria-hidden="true"></canvas><span>Work</span><b data-value="work">10s</b><svg viewBox="7 -68.79 38.69 67.12" aria-hidden="true"><use href="#bf-chevron"/></svg></button>
+                <button type="button" data-edit="rest" data-phase="rest"><canvas data-icon="rest" aria-hidden="true"></canvas><span>Rep Rest</span><b data-value="rest">8s</b><svg viewBox="7 -68.79 38.69 67.12" aria-hidden="true"><use href="#bf-chevron"/></svg></button>
+                <button type="button" data-edit="rounds" data-phase="rounds"><canvas data-icon="rounds" aria-hidden="true"></canvas><span>Rounds/Sets</span><b data-value="rounds">2X</b><svg viewBox="7 -68.79 38.69 67.12" aria-hidden="true"><use href="#bf-chevron"/></svg></button>
+                <button type="button" data-edit="exercises" data-phase="exercises"><canvas data-icon="exercises" aria-hidden="true"></canvas><span>Exercises</span><b data-value="exercises">2</b><svg viewBox="7 -68.79 38.69 67.12" aria-hidden="true"><use href="#bf-chevron"/></svg></button>
+                <button type="button" data-edit="next" data-phase="next"><canvas data-icon="next" aria-hidden="true"></canvas><span>Next Exercise</span><b data-value="next">10s</b><svg viewBox="7 -68.79 38.69 67.12" aria-hidden="true"><use href="#bf-chevron"/></svg></button>
+              </div>
+              <p class="popover" data-about-time hidden>This is the complete time your workout will take, including all work periods, rest intervals, and transitions. This time will automatically update as you adjust your workout configuration.</p>
+            </div>
+
+            <div class="view cover settings" data-view="settings" inert>
+              <div class="bar"><button type="button" class="x" data-close-settings aria-label="Close settings"><svg viewBox="7 -63.26 56.06 56.06" aria-hidden="true"><use href="#bf-close"/></svg></button></div>
+              <h2>Settings</h2>
+              <div class="rows">
+                <button type="button" class="row" data-sound role="switch" aria-checked="true"><svg viewBox="7 -59.99 74.22 49.52" aria-hidden="true"><use href="#bf-sound-on"/></svg><span>Sound Effects</span><span class="switch" aria-hidden="true"></span></button>
+                <button type="button" class="row" data-choose="voice" aria-haspopup="menu" aria-expanded="false"><svg viewBox="1.06 -73.61 93.88 70.55" aria-hidden="true"><use href="#bf-voice"/></svg><span>Voice</span><span class="choice"><span data-voice>Female</span><svg viewBox="0 0 9 13.5" aria-hidden="true"><path d="M1 4.8 4.5 1.2 8 4.800M1 8.700l3.5 3.600L8 8.7"/></svg></span></button>
+                <button type="button" class="row" data-choose="ready" aria-haspopup="menu" aria-expanded="false"><svg viewBox="7 -73.24 76.01 76.02" aria-hidden="true"><use href="#bf-get-ready"/></svg><span>Get Ready Duration</span><span class="choice"><span data-ready>5s</span><svg viewBox="0 0 9 13.5" aria-hidden="true"><path d="M1 4.8 4.5 1.2 8 4.800M1 8.700l3.5 3.600L8 8.7"/></svg></span></button>
+              </div>
+              <div class="menu" data-menu role="menu" hidden></div>
+              <p class="made"><img src="assets/img/logo-white.png" alt="" width="28" height="28"><b>BeepFit</b>Made for fitness enthusiasts</p>
+            </div>
+
+            <div class="view cover editor" data-view="editor" data-phase="work" data-kind="time" inert>
+              <div class="bar"><button type="button" data-cancel>Cancel</button><h3 data-editor-bar>Duration</h3><button type="button" class="save" data-save>Save</button></div>
+              <canvas class="big" data-editor-icon data-icon="work" aria-hidden="true"></canvas>
+              <h2 data-editor-title>Work</h2>
+              <div class="times"><div>Minutes<div class="wheel" data-minutes></div></div><b aria-hidden="true">:</b><div>Seconds<div class="wheel" data-seconds></div></div></div>
+              <div class="count"><div class="wheel" data-count></div></div>
+              <p class="amount"><span data-amount>10s</span></p>
+              <p class="about" data-editor-about>Set your active work duration</p>
+            </div>
+
+            <div class="view cover session" data-view="session" data-phase="ready" inert>
+              <div data-workout>
+                <button type="button" class="round mute" data-mute aria-label="Mute sound effects"><svg viewBox="7 -59.99 74.22 49.52" aria-hidden="true"><use href="#bf-sound-on"/></svg></button>
+                <div class="left"><p class="caps">Time Left in Workout</p><b data-left>1:11</b></div>
+                <div class="ready"><p class="caps">Get Ready</p><p>You can lock your phone or switch apps. BeepFit will tell you when it's time to train and rest.</p></div>
+                <div class="ring">
+                  <i class="disc"></i><canvas data-tracks aria-hidden="true"></canvas><canvas class="fill" data-bars aria-hidden="true"></canvas>
+                  <div class="inside"><span class="badge caps">Paused</span><canvas data-phase-icon aria-hidden="true"></canvas><span class="time"><span data-time>5</span></span><span class="unit caps" data-unit>Seconds</span><span class="name caps" data-phase-name>Get Ready</span></div>
+                </div>
+                <div class="rounds"><p class="caps">Rounds</p><div data-chips role="img" aria-label="Round 1 of 2"></div></div>
+                <p class="pill"><i></i><span data-exercise>Exercise 1 of 2</span></p>
+                <div class="controls">
+                  <button type="button" class="round home-button" data-home aria-label="Back to home" disabled><svg viewBox="7 -72.74 77.38 73.83" aria-hidden="true"><use href="#bf-home"/></svg></button>
+                  <button type="button" class="slider" data-slider aria-label="Pause workout"><span class="title" data-slider-title>Slide to Pause</span><span class="knob" data-knob><svg viewBox="7 -65.23 48.96 60.01" aria-hidden="true"><use href="#bf-pause"/></svg></span></button>
+                  <button type="button" class="round" data-skip aria-label="Skip to next phase"><svg viewBox="7 -63.66 61.59 56.86" aria-hidden="true"><use href="#bf-next"/></svg></button>
+                </div>
+              </div>
+
+              <div class="view done" data-summary inert>
+                <div class="scroll" data-scroll>
+                  <div class="card hero">
+                    <div class="trophy"><i></i><canvas data-trophy aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#109138" d="M17.73 20.76C18.03 21.35 17.79 22.07 17.2 22.37C16.16 22.89 15.04 23.26 13.89 23.45C13.23 23.55 12.62 23.11 12.51 22.46C12.4 21.8 12.84 21.19 13.5 21.08C14.41 20.93 15.3 20.64 16.12 20.22C16.72 19.93 17.44 20.17 17.73 20.76ZM7.88 20.22C8.7 20.64 9.59 20.93 10.5 21.08C11.16 21.19 11.6 21.8 11.49 22.46C11.38 23.11 10.77 23.55 10.11 23.45C8.96 23.26 7.84 22.89 6.8 22.37C6.21 22.07 5.97 21.35 6.27 20.76C6.56 20.17 7.28 19.93 7.88 20.22ZM21.79 15.71C22.38 16.02 22.61 16.74 22.3 17.33C21.77 18.37 21.07 19.32 20.25 20.15C19.79 20.62 19.03 20.63 18.56 20.16C18.09 19.7 18.08 18.94 18.55 18.46C19.2 17.8 19.74 17.05 20.17 16.23C20.48 15.64 21.2 15.41 21.79 15.71ZM3.83 16.23C4.26 17.05 4.8 17.8 5.45 18.46C5.92 18.94 5.91 19.7 5.44 20.16C4.97 20.63 4.21 20.62 3.75 20.15C2.93 19.32 2.23 18.37 1.7 17.33C1.39 16.74 1.62 16.02 2.21 15.71C2.8 15.41 3.52 15.64 3.83 16.23ZM23.47 10.26C23.64 11.41 23.64 12.59 23.47 13.74C23.37 14.4 22.76 14.85 22.1 14.75C21.45 14.65 21 14.04 21.1 13.38C21.23 12.47 21.23 11.53 21.1 10.62C21 9.96 21.45 9.35 22.1 9.25C22.76 9.15 23.37 9.6 23.47 10.26ZM1.9 9.25C2.55 9.35 3 9.96 2.9 10.62C2.77 11.53 2.77 12.47 2.9 13.38C3 14.04 2.55 14.65 1.9 14.75C1.24 14.85 0.63 14.4 0.53 13.74C0.36 12.59 0.36 11.41 0.53 10.26C0.63 9.6 1.24 9.15 1.9 9.25ZM20.25 3.85C21.07 4.68 21.77 5.63 22.3 6.67C22.61 7.26 22.38 7.98 21.79 8.29C21.2 8.59 20.48 8.36 20.17 7.77C19.74 6.95 19.2 6.2 18.55 5.54C18.08 5.06 18.09 4.3 18.56 3.84C19.03 3.37 19.79 3.38 20.25 3.85ZM5.44 3.84C5.91 4.3 5.92 5.06 5.45 5.54C4.8 6.2 4.26 6.95 3.83 7.77C3.52 8.36 2.8 8.59 2.21 8.29C1.62 7.98 1.39 7.26 1.7 6.67C2.23 5.63 2.93 4.68 3.75 3.85C4.21 3.38 4.97 3.37 5.44 3.84ZM13.89 0.55C15.04 0.74 16.16 1.11 17.2 1.63C17.79 1.93 18.03 2.65 17.73 3.24C17.44 3.83 16.72 4.07 16.12 3.78C15.3 3.36 14.41 3.07 13.5 2.92C12.84 2.81 12.4 2.2 12.51 1.54C12.62 0.89 13.23 0.45 13.89 0.55ZM11.49 1.54C11.6 2.2 11.16 2.81 10.5 2.92C9.59 3.07 8.7 3.36 7.88 3.78C7.28 4.07 6.56 3.83 6.27 3.24C5.97 2.65 6.21 1.93 6.8 1.63C7.84 1.11 8.96 0.74 10.11 0.55C10.77 0.45 11.38 0.89 11.49 1.54Z"/><path fill="#20BF55" d="M19.6 12C19.6 16.2 16.2 19.6 12 19.6C7.8 19.6 4.4 16.2 4.4 12C4.4 7.8 7.8 4.4 12 4.4C16.2 4.4 19.6 7.8 19.6 12Z"/><path fill="#FFFFFF" d="M7.82 13.08L10.22 15.48C10.67 15.92 11.4 15.9 11.82 15.44L16.42 10.34C16.82 9.89 16.79 9.19 16.34 8.78C15.89 8.38 15.19 8.41 14.78 8.86L10.18 13.96L11.78 13.92L9.38 11.52C8.95 11.09 8.25 11.09 7.82 11.52C7.39 11.95 7.39 12.65 7.82 13.08Z"/></svg></div>
+                    <h3 class="in in-1">Workout Complete!</h3>
+                    <p class="day in in-2" data-day></p>
+                    <b class="clock" data-clock>0:00</b>
+                    <p class="caps in in-3">Time Trained</p>
+                    <p class="plan-line in in-4" data-planned></p>
+                  </div>
+                  <div class="card week in in-4">
+                    <header><b>This Week</b><span class="streak"><canvas data-icon="streak" aria-hidden="true"></canvas>1-day streak</span></header>
+                    <div class="days" data-days aria-hidden="true"></div>
+                    <p data-week></p>
+                  </div>
+                  <div class="card breakdown in in-5"><h3>Time Breakdown</h3><div class="split" data-split aria-hidden="true"></div><ul data-split-list></ul></div>
+                  <div class="tiles in in-6" data-tiles></div>
+                  <div class="card timeline in in-7"><h3>Workout Timeline</h3><div data-lanes aria-hidden="true"></div><ul class="legend" data-legend></ul></div>
+                </div>
+                <button type="button" class="finish" data-finish>Done</button>
+              </div>
+            </div>
+
+            <div class="alert" data-alert inert>
+              <div role="alertdialog" aria-labelledby="bf-end" aria-describedby="bf-end-text">
+                <h3 id="bf-end">End Workout?</h3>
+                <p id="bf-end-text">Do you want to save this workout to your history?</p>
+                <button type="button" class="destructive" data-leave>Don't Save</button>
+                <button type="button" data-leave>Save &amp; Exit</button>
+                <button type="button" data-stay>Cancel</button>
+              </div>
+            </div>
+
+            <div class="status" aria-hidden="true"><i></i><b data-now>9:41</b><svg viewBox="0 0 79 14"><rect x="0" y="8.5" width="3.3" height="5" rx="1"/><rect x="5.5" y="6" width="3.3" height="7.5" rx="1"/><rect x="11" y="3.3" width="3.3" height="10.2" rx="1"/><rect x="16.4" y="1" width="3.3" height="12.5" rx="1"/><path d="M35.4 3.500c2.4 0 4.6.9 6.3 2.5.1.1.3.1.4 0l1.2-1.200c.1-.1.1-.3 0-.5a11.4 11.4 0 0 0-15.8 0c-.1.2-.1.4 0 .5L28.7 6c.1.1.3.1.4 0 1.7-1.6 3.9-2.5 6.3-2.500zm0 4.100c1.3 0 2.6.5 3.6 1.4.1.1.3.1.4 0l1.3-1.300c.1-.1.1-.3 0-.4a7.8 7.8 0 0 0-10.6 0c-.1.1-.1.3 0 .4L31.4 9c.1.1.3.1.4 0 1-.9 2.3-1.4 3.6-1.400zm2.3 2.900c.1-.1.1-.3 0-.4a3.6 3.6 0 0 0-4.6 0c-.1.1-.1.3 0 .4l2.1 2.100c.1.1.3.1.4 0z"/><rect x="52" y="1.2" width="23.8" height="12" rx="4" fill="none" stroke="currentColor" opacity=".4"/><rect x="53.8" y="3" width="20.2" height="8.4" rx="2.5"/><path d="M77.2 5.400v3.800c.8-.3 1.3-1.1 1.3-1.900s-.5-1.6-1.3-1.900z" opacity=".5"/></svg></div>
+            <p class="heard" data-heard aria-live="polite"></p>
           </div>
         </div>
+        <p class="hint" data-i18n="demoHold" aria-hidden="true">Press and hold to start</p>
       </div>
-      <p class="fine" data-i18n="demoNote">Press play to try a silent 40-second sample.</p>
     </div>
   </div>
 
@@ -257,8 +350,9 @@
 </div>
 
 <script src="assets/js/t-common.js?v=202612042010"></script>
-<script src="assets/js/t-home.js?v=202612100130"></script>
+<script src="assets/js/t-home.js?v=202612140405"></script>
 <script src="../nearbuy/assets/js/site.js?v=202612061759"></script>
-<script src="assets/js/home.js?v=202612042010"></script>
+<script src="assets/js/demo.js?v=202612140405"></script>
+<script src="assets/js/home.js?v=202612140405"></script>
 </body>
 </html>
