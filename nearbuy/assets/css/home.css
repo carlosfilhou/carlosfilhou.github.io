@@ -1,0 +1,26 @@
+/* NearBuy home: short loops of the app in the feature cards, over a still image of their first frame. */
+.feature .shot[data-clip] { cursor: pointer; }
+.feature .phone video {
+  position: absolute; top: 8px; left: 8px; width: calc(100% - 16px); height: auto; aspect-ratio: 720 / 1565;
+  border-radius: 34px; object-fit: cover; opacity: 0; pointer-events: none;
+}
+.feature .phone video.on { opacity: 1; }
+
+/* Pause / play: shown on hover, on keyboard focus and whenever the loop is stopped. */
+.clip-toggle {
+  position: absolute; z-index: 1; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%;
+  background: var(--bg); color: var(--text); box-shadow: var(--shadow); cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+.clip-toggle:focus-visible, .stopped .clip-toggle { opacity: 1; }
+.clip-toggle:focus-visible { border-radius: 50%; }
+.clip-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.clip-toggle .play, .stopped .clip-toggle .pause { display: none; }
+.stopped .clip-toggle .play { display: block; }
+@media (hover: hover) {
+  .shot[data-clip]:hover .clip-toggle { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-toggle { transition: none; }
+}

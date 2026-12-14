@@ -101,8 +101,11 @@ carlosfilhou.github.io/
 │   ├── support/  privacy/  terms/
 │   └── assets/
 │       ├── js/t-*.js           page text, EN and PT
+│       ├── js/home.js          plays the feature loops on the home page
 │       ├── css/style.css
+│       ├── css/home.css        feature loops on the home page
 │       ├── screens/*.webp      app screenshots
+│       ├── videos/             feature loops of the app, each with its still image
 │       └── img/                icons
 ├── beepfit/                ← BeepFit site, same layout as nearbuy/
 │   ├── index.html              home
@@ -137,6 +140,8 @@ Every text exists twice, in English (`en`) and Portuguese (`pt`). Always change 
 <br>
 
 Replace the file and keep the same name. Icons are SVG files drawn from the apps' own Icon Composer layers, without blur filters, so they stay sharp on iPhone.
+
+Each loop in NearBuy's “Everything in its place” is three files in `nearbuy/assets/videos/`: `name.mp4` (720 px wide, for phones), `name-468.mp4` (468 px, for computers) and `name.webp` (the still image, equal to the loop's first frame). Replace the three together.
 </details>
 
 <details>
