@@ -127,13 +127,13 @@ h1, h2, h3, .section-head p, .lead { text-wrap: balance; }
   border: 1px solid rgba(255, 255, 255, .09); background: #141416; color: #A8A8A8;
   font-size: 12.5px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums;
 }
-.demo .rounds i.done { border-color: rgba(var(--cr), .4); background: rgba(var(--cr), .16); color: var(--c); }
-.demo .rounds i.now { border: 1.5px solid var(--c); background: #000; color: var(--c); box-shadow: 0 0 8px rgba(var(--cr), .6), inset 0 0 6px rgba(var(--cr), .25); }
+.demo .rounds i.done { border-color: rgba(var(--i-blue), .4); background: rgba(var(--i-blue), .16); color: rgb(var(--i-blue)); }
+.demo .rounds i.now { border: 1.5px solid rgb(var(--i-blue)); background: #000; color: rgb(var(--i-blue)); box-shadow: 0 0 8px rgba(var(--i-blue), .6), inset 0 0 6px rgba(var(--i-blue), .25); }
 .demo .pill {
   display: flex; align-items: center; align-self: center; gap: 9px; height: 32px; box-sizing: border-box; margin: 13px 0 0; padding: 0 15px 0 12px;
   border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; background: #141416; color: #E0E0E0; font-size: 11.5px; font-weight: 600;
 }
-.demo .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px rgba(var(--cr), .7); }
+.demo .pill i { width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--i-purple)); box-shadow: 0 0 6px rgba(var(--i-purple), .7); }
 .demo .controls { display: flex; align-items: center; gap: 10px; margin-top: auto; }
 .demo .controls button {
   display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, .09);
