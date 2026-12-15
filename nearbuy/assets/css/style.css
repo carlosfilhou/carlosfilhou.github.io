@@ -10,7 +10,7 @@
   --bg: #FFFCF0;            /* AppBackground */
   --text: #261412;          /* TextPrimary */
   --muted: #6B5752;         /* TextSecondary */
-  --dim: #938880;           /* TextTertiary */
+  --dim: #7C7169;           /* TextTertiary (#938880), darkened to reach 4.5:1 on the background */
   --border: #D4CDC4;        /* CardBorder */
   --tint: #F3F1E6;          /* ReminderDistanceTagFill */
   --glow: #ECF3EE;          /* OnboardingGlowCenter */
@@ -18,6 +18,7 @@
   --blue-soft: #DEF1FD;     /* SearchResultSelectedFill */
   --blue-base: #4E9CCB;
   --blue-edge: #3B7DA3;
+  --focus: var(--blue-edge); /* keyboard focus outline, 4.4:1 on the background */
   --green: #55B297;         /* SuccessGreen */
   --green-fill: #C8E9DA;    /* ReminderBadgeActiveFill */
   --green-text: #025141;    /* ReminderBadgeActiveText */
@@ -43,7 +44,7 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .skip { position: absolute; left: -9999px; }

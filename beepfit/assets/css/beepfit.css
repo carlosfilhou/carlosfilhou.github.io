@@ -16,7 +16,7 @@
   --border: rgba(255, 255, 255, .09);  /* darkBorder */
   --track: rgba(255, 255, 255, .14);   /* summaryTrack */
   --tint: rgba(255, 255, 255, .05);
-  --blue: #0A84FF;          /* keyboard focus */
+  --focus: #0A84FF;         /* keyboard focus */
   --green: #30D158;
   --shadow: none;
   --wrap: 1080px;
