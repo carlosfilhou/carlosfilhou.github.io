@@ -96,6 +96,7 @@ carlosfilhou.github.io/
 │   ├── apple-touch-icon.png    home-screen icon
 │   ├── nearbuy.svg             NearBuy icon
 │   └── beepfit.svg             BeepFit icon (dark)
+├── fonts/                  ← portfolio font, Plus Jakarta Sans, with its license (hosted here, not loaded from Google)
 ├── nearbuy/                ← NearBuy site
 │   ├── index.html              home
 │   ├── support/  privacy/  terms/
